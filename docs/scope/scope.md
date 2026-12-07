@@ -13,12 +13,13 @@ _These are recommendations to keep your build orderly, not requirements. Spec 00
 |---|---------|-------|--------|
 | 1 | Project setup (01-02) | Milestone 1 | in-progress |
 | 2 | Header and navbar (01-03) | Milestone 1 | in-progress |
-| 3 | Hero section (01-04) | Milestone 2 | planned |
-| 4 | About us section (01-05) | Milestone 2 | planned |
-| 5 | Popular foods section (01-06) | Milestone 2 | planned |
-| 6 | Animations (01-07) | Milestone 2 | planned |
-| 7 | Trending section (01-08) | Milestone 2 | planned |
-| 8 | Newsletter and footer (01-09) | Milestone 2 | planned |
+| 3 | Hero section (01-04) | Milestone 2 | in-progress |
+| 4 | About us section (01-05) | Milestone 2 | in-progress |
+| 5 | Popular foods section (01-06) | Milestone 2 | in-progress |
+| 6 | Animations (01-07) | Milestone 2 | in-progress |
+| 7 | Trending section (01-08) | Milestone 2 | in-progress |
+| 8 | Newsletter and footer (01-09) | Milestone 2 | in-progress |
+| 10 | Desktop 3D layer (R03) | Milestone 2b | in-progress |
 | 9 | Deployment (01-10) | Milestone 3 | planned |
 
 ## Milestone 1: thin thread
@@ -39,35 +40,56 @@ Spec 0027 · code in `index.html`, `css/sections/header.css`, `js/script.js`
 
 ## Milestone 2: the sections
 
-### 3. Hero section (01-04)
+### 3. Hero section (01-04) · in-progress
 Sushi image, Japanese characters, headline, copy, two actions and a customer testimonial.
 **Done when:** the hero sits after the header, wraps cleanly at phone width, and the test lists it second.
-- [ ] Build it: `/develop hero section`
+- [x] Build it: `/develop hero section`
+- [ ] Verify it: `/check verify hero section`
+Spec 0027 · code in `index.html`, `css/sections/hero.css`
 
-### 4. About us section (01-05)
+### 4. About us section (01-05) · in-progress
 Two sushi images, a Learn More button and the mission copy, with the shared text helpers.
 **Done when:** the section follows the hero and stacks at phone width.
-- [ ] Build it: `/develop about us section`
+- [x] Build it: `/develop about us section`
+- [ ] Verify it: `/check verify about us section`
+Spec 0027 · code in `index.html`, `css/sections/about.css`, text helpers in `css/style.css`
 
-### 5. Popular foods section (01-06)
+### 5. Popular foods section (01-06) · in-progress
 Category filters and food cards (image, name, rating, price) with one active card.
 **Done when:** cards render as `article`s, the active card stands out, filters wrap or scroll on phones.
-- [ ] Build it: `/develop popular foods section`
+- [x] Build it: `/develop popular foods section` (categories are a display list; real filtering is not built and would need a decision first)
+- [ ] Verify it: `/check verify popular foods section`
+Spec 0027 · code in `index.html`, `css/sections/popular.css`
 
-### 6. Animations (01-07)
+### 6. Animations (01-07) · in-progress
 AOS scroll animations on header, hero, about and popular.
 **Done when:** AOS starts once and the animations play after a hard reload; the test checks AOS starts once.
-- [ ] Build it: `/develop animations`
+- [x] Build it: `/develop animations` (off for visitors who ask for reduced motion)
+- [ ] Verify it: `/check verify animations`
+Spec 0027 · code in `js/script.js`, `data-aos` attributes in `index.html`
 
-### 7. Trending section (01-08)
+### 7. Trending section (01-08) · in-progress
 Paired trending sushi and trending drinks layouts with lists, images, arrows and a Discover control.
 **Done when:** both halves render in course order and wrap at phone width.
-- [ ] Build it: `/develop trending section`
+- [x] Build it: `/develop trending section`
+- [ ] Verify it: `/check verify trending section`
+Spec 0027 · code in `index.html`, `css/sections/trending.css`
 
-### 8. Newsletter and footer (01-09)
+### 8. Newsletter and footer (01-09) · in-progress
 Subscribe box (shows a message only, never sends an email anywhere) and the footer with links and social icons, then the phone layout pass.
 **Done when:** all seven sections are present in order, and the page has no sideways scroll at 375 px.
-- [ ] Build it: `/develop newsletter and footer`
+- [x] Build it: `/develop newsletter and footer`
+- [ ] Verify it: `/check verify newsletter and footer` (includes the 375 px and 1280 px browser check)
+Spec 0027 · code in `index.html`, `css/sections/subscribe.css`, `css/sections/footer.css`, `js/script.js`
+
+## Milestone 2b: desktop 3D layer
+
+### 10. Desktop 3D layer (R03) · in-progress
+Owner 2026-12-07: a vanilla Three.js turning nigiri with chopsticks in the hero and light floating ambience, desktop only, built the way the Vanilla Three.js course teaches.
+**Done when:** desktop shows the 3D with no console errors; phones, reduced motion and no WebGL show the flat design with nothing missing; `three` loads only after the page (AC-12).
+- [x] Build it: `/develop desktop 3D layer`
+- [ ] Verify it: `/check verify desktop 3D layer`
+Spec 0027 · code in `js/three/`, gate in `js/script.js`
 
 ## Milestone 3: finish
 

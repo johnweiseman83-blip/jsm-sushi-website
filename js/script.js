@@ -1,3 +1,93 @@
+import AOS from 'aos';
+import 'aos/dist/aos.css';
+
+// Scroll animations (lesson 01-07). Started once; switched off for visitors who ask for less motion,
+// in which case AOS leaves every element fully visible.
+AOS.init({
+  duration: 1000,
+  offset: 100,
+  disable: () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+});
+
+// Desktop 3D layer (R03). Starts only on wide screens with WebGL and no reduced motion request,
+// loads `three` through a dynamic import after the page has loaded (its own chunk, never in this file),
+// and leaves the flat 2D page untouched if anything fails.
+const desktop3D = window.matchMedia('(min-width: 1024px)');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+let stop3D = null;
+let loading3D = false;
+
+function hasWebGL() {
+  try {
+    const canvas = document.createElement('canvas');
+    const gl = canvas.getContext('webgl2') || canvas.getContext('webgl');
+    gl?.getExtension('WEBGL_lose_context')?.loseContext();
+    return Boolean(gl);
+  } catch {
+    return false;
+  }
+}
+
+function want3D() {
+  return desktop3D.matches && !reducedMotion.matches && hasWebGL();
+}
+
+async function update3D() {
+  if (want3D()) {
+    if (stop3D || loading3D) return;
+    loading3D = true;
+    try {
+      const { start3D } = await import('./three/index.js');
+      if (want3D() && !stop3D) stop3D = start3D();
+    } catch (error) {
+      console.warn('3D layer unavailable, keeping the 2D page.', error);
+    } finally {
+      loading3D = false;
+    }
+  } else if (stop3D) {
+    stop3D();
+    stop3D = null;
+  }
+}
+
+function whenIdle(callback) {
+  if ('requestIdleCallback' in window) window.requestIdleCallback(callback, { timeout: 2000 });
+  else window.setTimeout(callback, 200);
+}
+
+function schedule3D() {
+  whenIdle(() => {
+    update3D();
+    desktop3D.addEventListener('change', update3D);
+    reducedMotion.addEventListener('change', update3D);
+  });
+}
+
+if (document.readyState === 'complete') schedule3D();
+else window.addEventListener('load', schedule3D, { once: true });
+
+// Subscribe form: nothing is ever sent or stored. A valid address just gets a thank you in the page.
+const subscribeForm = document.querySelector('.subscribe__form');
+const subscribeMessage = document.querySelector('.subscribe__message');
+
+if (subscribeForm && subscribeMessage) {
+  subscribeForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const email = subscribeForm.elements.email;
+
+    if (!email.checkValidity()) {
+      email.setAttribute('aria-invalid', 'true');
+      subscribeMessage.textContent = 'Please enter a valid email address.';
+      email.focus();
+      return;
+    }
+
+    email.removeAttribute('aria-invalid');
+    subscribeMessage.textContent = 'Thank you! This is a demo site, so your address was not sent anywhere.';
+    subscribeForm.reset();
+  });
+}
+
 // Mobile menu: the menu button opens and closes the header links on narrow screens.
 const toggle = document.querySelector('.header__toggle');
 const menu = document.getElementById('header-menu');

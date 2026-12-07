@@ -16,7 +16,7 @@
   </head>
   <body>
     <header class="header" id="top">
-      <nav class="header__nav" aria-label="Main">
+      <nav class="header__nav" aria-label="Main" data-aos="fade-down">
         <a class="header__logo" href="#top">
           <span class="header__logo-text">Sushiman</span>
         </a>
@@ -42,6 +42,240 @@
         </button>
       </nav>
     </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero__image">
+          <img
+            data-aos="fade-up"
+            src="./assets/sushi-1.png"
+            alt="Chopsticks lifting a piece of tuna nigiri"
+            width="912"
+            height="928"
+          />
+          <p class="hero__kanji" lang="ja" data-aos="fade-up">日<br />本<br />食</p>
+        </div>
+
+        <div class="hero__content">
+          <div class="hero__info" data-aos="fade-left">
+            <h1 class="hero__title" id="hero-title">Feel the taste of Japanese food</h1>
+            <p class="hero__text">
+              Enjoy the most loved Japanese dishes, wherever you are and whenever you like.
+            </p>
+
+            <div class="hero__actions">
+              <a class="hero__order" href="#menu">Order Now</a>
+              <a class="hero__how" href="#menu">
+                <img src="./assets/play-circle.svg" alt="Play" width="46" height="46" aria-hidden="true" />
+                How to Order
+              </a>
+            </div>
+          </div>
+
+          <div class="hero__testimonial" data-aos="fade-up">
+            <p class="hero__customers">
+              <span class="hero__customers-count">24<span class="hero__customers-plus">k+</span></span>
+              <span class="hero__customers-label">Happy Customers</span>
+            </p>
+
+            <figure class="hero__review">
+              <img src="./assets/user.png" alt="Photo of a smiling customer" width="42" height="42" />
+              <blockquote class="hero__quote">
+                <p>“The best Japanese food delivery I have ever tried.”</p>
+              </blockquote>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="about-us" id="about-us" aria-labelledby="about-title">
+        <div class="about-us__images">
+          <div class="about-us__image about-us__image--salmon">
+            <img data-aos="fade-right" src="./assets/sushi-3.png" alt="A thick slice of fresh salmon" width="225" height="200" />
+          </div>
+
+          <a class="about-us__button" href="#menu">
+            Learn More
+            <img src="./assets/arrow-up-right.svg" alt="Arrow" width="24" height="24" aria-hidden="true" />
+          </a>
+
+          <div class="about-us__image about-us__image--shrimp">
+            <img data-aos="fade-right" src="./assets/sushi-2.png" alt="A piece of shrimp nigiri" width="240" height="160" />
+          </div>
+        </div>
+
+        <div class="about-us__content" data-aos="fade-left">
+          <p class="sushi__subtitle">About Us / <span lang="ja">私たちに関しては</span></p>
+          <h2 class="sushi__title" id="about-title">We bring the real taste of Japan to your table.</h2>
+          <p class="sushi__description">
+            Every order is served with omotenashi, the Japanese spirit of wholehearted hospitality,
+            from the moment you choose a dish to the last bite.
+          </p>
+        </div>
+      </section>
+
+      <section class="popular-foods" id="menu" aria-labelledby="popular-title">
+        <h2 class="popular-foods__title" id="popular-title" data-aos="flip-up">Popular Food / <span lang="ja">人気</span></h2>
+
+        <ul class="popular-foods__categories sushi__hide-scrollbar" aria-label="Food categories" data-aos="fade-up">
+          <li class="popular-foods__category popular-foods__category--current">All</li>
+          <li class="popular-foods__category">
+            <img src="./assets/sushi-9.png" alt="Sushi" width="36" height="36" aria-hidden="true" />
+            Sushi
+          </li>
+          <li class="popular-foods__category">
+            <img src="./assets/sushi-8.png" alt="Ramen" width="36" height="36" aria-hidden="true" />
+            Ramen
+          </li>
+          <li class="popular-foods__category">
+            <img src="./assets/sushi-7.png" alt="Udon" width="36" height="36" aria-hidden="true" />
+            Udon
+          </li>
+          <li class="popular-foods__category">
+            <img src="./assets/sushi-6.png" alt="Dango" width="36" height="36" aria-hidden="true" />
+            Dango
+          </li>
+        </ul>
+
+        <div class="popular-foods__catalogue" data-aos="fade-up">
+          <article class="popular-foods__card">
+            <img class="popular-foods__card-image" src="./assets/sushi-12.png" alt="Tamago nigiri wrapped in seaweed" width="110" height="84" />
+            <h3 class="popular-foods__card-title">Chezu Sushi</h3>
+            <div class="popular-foods__card-details flex-between">
+              <p class="popular-foods__card-rating">
+                <img src="./assets/star.svg" alt="Star" width="24" height="24" aria-hidden="true" />
+                <span class="sr-only">Rated</span> 4.9
+              </p>
+              <p class="popular-foods__card-price">$21.00</p>
+            </div>
+          </article>
+
+          <article class="popular-foods__card popular-foods__card--featured">
+            <img class="popular-foods__card-image" src="./assets/sushi-11.png" alt="Tuna nigiri" width="214" height="160" />
+            <h3 class="popular-foods__card-title">Original Sushi</h3>
+            <div class="popular-foods__card-details flex-between">
+              <p class="popular-foods__card-rating">
+                <img src="./assets/star.svg" alt="Star" width="32" height="32" aria-hidden="true" />
+                <span class="sr-only">Rated</span> 5.0
+              </p>
+              <p class="popular-foods__card-price">$19.00</p>
+            </div>
+          </article>
+
+          <article class="popular-foods__card">
+            <img class="popular-foods__card-image" src="./assets/sushi-10.png" alt="A bowl of ramen noodles" width="110" height="84" />
+            <h3 class="popular-foods__card-title">Ramen Legendo</h3>
+            <div class="popular-foods__card-details flex-between">
+              <p class="popular-foods__card-rating">
+                <img src="./assets/star.svg" alt="Star" width="24" height="24" aria-hidden="true" />
+                <span class="sr-only">Rated</span> 4.7
+              </p>
+              <p class="popular-foods__card-price">$13.00</p>
+            </div>
+          </article>
+        </div>
+
+        <a class="popular-foods__button" href="#food">
+          Explore Food
+          <img src="./assets/arrow-right.svg" alt="Arrow" width="14" height="14" aria-hidden="true" />
+        </a>
+      </section>
+
+      <section class="trending" id="food" aria-label="What's trending">
+        <div class="trending__row trending__row--sushi">
+          <div class="trending__content" data-aos="fade-right">
+            <p class="sushi__subtitle">What’s Trending / <span lang="ja">トレンド</span></p>
+            <h2 class="sushi__title">Japanese Sushi</h2>
+            <p class="sushi__description">The sushi everyone is ordering right now.</p>
+
+            <ul class="trending__list">
+              <li><span class="trending__icon"><img src="./assets/check.svg" alt="Check" width="12" height="12" aria-hidden="true" /></span>Maki Sushi</li>
+              <li><span class="trending__icon"><img src="./assets/check.svg" alt="Check" width="12" height="12" aria-hidden="true" /></span>Oshizushi</li>
+              <li><span class="trending__icon"><img src="./assets/check.svg" alt="Check" width="12" height="12" aria-hidden="true" /></span>Uramaki Sushi</li>
+              <li><span class="trending__icon"><img src="./assets/check.svg" alt="Check" width="12" height="12" aria-hidden="true" /></span>Nigiri Sushi</li>
+              <li><span class="trending__icon"><img src="./assets/check.svg" alt="Check" width="12" height="12" aria-hidden="true" /></span>Temaki Sushi</li>
+              <li><span class="trending__icon"><img src="./assets/check.svg" alt="Check" width="12" height="12" aria-hidden="true" /></span>Inari Sushi</li>
+            </ul>
+          </div>
+
+          <div class="trending__image">
+            <img class="trending__food" src="./assets/sushi-5.png" alt="A maki roll with tuna in the centre" width="254" height="260" data-aos="fade-left" />
+            <img class="trending__arrow trending__arrow--left" src="./assets/arrow-vertical.svg" alt="Arrow" aria-hidden="true" />
+            <img class="trending__arrow trending__arrow--bottom" src="./assets/arrow-horizontal.svg" alt="Arrow" aria-hidden="true" />
+          </div>
+        </div>
+
+        <div class="trending__discover">
+          <a class="trending__discover-link" href="#menu" data-aos="zoom-in">Discover</a>
+        </div>
+
+        <div class="trending__row trending__row--drinks">
+          <div class="trending__image">
+            <img class="trending__food" src="./assets/sushi-4.png" alt="A cup of green tea" width="254" height="260" data-aos="fade-right" />
+            <img class="trending__arrow trending__arrow--top" src="./assets/arrow-horizontal.svg" alt="Arrow" aria-hidden="true" />
+            <img class="trending__arrow trending__arrow--right" src="./assets/arrow-vertical.svg" alt="Arrow" aria-hidden="true" />
+          </div>
+
+          <div class="trending__content" data-aos="fade-left">
+            <p class="sushi__subtitle">What’s Trending / <span lang="ja">トレンド</span></p>
+            <h2 class="sushi__title">Japanese Drinks</h2>
+            <p class="sushi__description">The Japanese drinks our guests love most.</p>
+
+            <ul class="trending__list">
+              <li><span class="trending__icon"><img src="./assets/check.svg" alt="Check" width="12" height="12" aria-hidden="true" /></span>Oruncha</li>
+              <li><span class="trending__icon"><img src="./assets/check.svg" alt="Check" width="12" height="12" aria-hidden="true" /></span>Sakura Tea</li>
+              <li><span class="trending__icon"><img src="./assets/check.svg" alt="Check" width="12" height="12" aria-hidden="true" /></span>Aojiru</li>
+              <li><span class="trending__icon"><img src="./assets/check.svg" alt="Check" width="12" height="12" aria-hidden="true" /></span>Ofukucha</li>
+              <li><span class="trending__icon"><img src="./assets/check.svg" alt="Check" width="12" height="12" aria-hidden="true" /></span>Kombucha</li>
+              <li><span class="trending__icon"><img src="./assets/check.svg" alt="Check" width="12" height="12" aria-hidden="true" /></span>Mugicha</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="subscribe" id="services" aria-labelledby="subscribe-title">
+        <h2 class="subscribe__title" id="subscribe-title" data-aos="flip-down">
+          Get offers straight <br />to your inbox
+        </h2>
+        <p class="subscribe__text" data-aos="fade-up">Sign up for the Sushiman newsletter</p>
+
+        <!-- method="dialog" means the browser never sends this form anywhere, even if the script fails. -->
+        <form class="subscribe__form" method="dialog" data-aos="fade-up" novalidate>
+          <label class="sr-only" for="subscribe-email">Email address</label>
+          <input
+            class="subscribe__input"
+            id="subscribe-email"
+            name="email"
+            type="email"
+            placeholder="Enter your email address"
+            autocomplete="email"
+            aria-describedby="subscribe-message"
+            required
+          />
+          <button class="subscribe__button" type="submit">Get Started</button>
+        </form>
+        <p class="subscribe__message" id="subscribe-message" role="status" aria-live="polite"></p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <a class="footer__logo" href="#top"><span class="footer__logo-accent">Sushi</span>man</a>
+
+      <nav aria-label="Footer">
+        <ul class="footer__nav">
+          <li><a class="footer__link" href="#menu">Menu</a></li>
+          <li><a class="footer__link" href="#food">Food</a></li>
+          <li><a class="footer__link" href="#services">Services</a></li>
+          <li><a class="footer__link" href="#about-us">About Us</a></li>
+        </ul>
+      </nav>
+
+      <ul class="footer__social" aria-label="Social media">
+        <li class="footer__social-icon"><img src="./assets/facebook.svg" alt="Facebook" width="19" height="19" /></li>
+        <li class="footer__social-icon"><img src="./assets/instagram.svg" alt="Instagram" width="19" height="19" /></li>
+        <li class="footer__social-icon"><img src="./assets/twitter.svg" alt="Twitter" width="19" height="19" /></li>
+      </ul>
+    </footer>
 
     <script type="module" src="./js/script.js"></script>
   </body>

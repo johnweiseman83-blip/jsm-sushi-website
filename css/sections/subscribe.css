@@ -1,0 +1,114 @@
+/* Subscribe block (BEM): red panel with a big heading and one rounded email form.
+   The form never sends anything; js/script.js shows a thank you message instead. */
+
+.subscribe {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 64px;
+  overflow: hidden;
+  background-color: var(--primary-color);
+  background-image: url("../../assets/subscribe_bg.png");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  color: var(--color-white);
+  text-align: center;
+}
+
+.subscribe__title {
+  font-family: var(--font-display);
+  font-size: 88px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.subscribe__text {
+  margin-top: 32px;
+  font-size: 18px;
+  line-height: 36px;
+}
+
+.subscribe__form {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  max-width: 560px;
+  margin-top: 40px;
+  padding: 14px 14px 14px 24px;
+  border: 1px solid var(--glass-strong);
+  border-radius: 46px;
+}
+
+.subscribe__input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  color: var(--color-white);
+  font-family: var(--font-body);
+  font-size: 16px;
+}
+
+.subscribe__input::placeholder {
+  color: var(--glass-strong);
+}
+
+.subscribe__input:focus-visible {
+  outline: 2px solid var(--color-white);
+  outline-offset: 4px;
+  box-shadow: none;
+}
+
+.subscribe__button {
+  min-width: 180px;
+  padding: 20px;
+  border: none;
+  border-radius: 46px;
+  background-color: var(--black-400);
+  color: var(--color-white);
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.subscribe__button:hover {
+  background-color: var(--secondary-color);
+}
+
+.subscribe__message {
+  min-height: 28px;
+  margin-top: 20px;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+/* Phone: input and button stack, each with its own rounded edge. */
+@media screen and (max-width: 550px) {
+  .subscribe {
+    padding: 56px 20px;
+  }
+
+  .subscribe__title {
+    font-size: 40px;
+  }
+
+  .subscribe__form {
+    flex-direction: column;
+    gap: 16px;
+    padding: 0;
+    border: none;
+  }
+
+  .subscribe__input {
+    min-height: 52px;
+    padding: 10px 20px;
+    border: 1px solid var(--glass-strong);
+    border-radius: 30px;
+  }
+
+  .subscribe__button {
+    width: 100%;
+  }
+}

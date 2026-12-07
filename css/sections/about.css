@@ -1,0 +1,130 @@
+/* About us block (BEM): two sushi images on white with a Learn More tab, mission copy beside them. */
+
+.about-us {
+  display: flex;
+  min-height: 720px;
+  overflow: hidden;
+}
+
+.about-us__images {
+  flex: 1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background-color: var(--color-white);
+}
+
+.about-us__image {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding: 32px 64px;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+
+.about-us__image--salmon {
+  border-bottom: 8px solid var(--color-cream);
+  background-image: url("../../assets/about_bg1.png");
+}
+
+.about-us__image--shrimp {
+  background-image: url("../../assets/about_bg2.png");
+}
+
+.about-us__image--salmon img {
+  width: 225px;
+  height: 200px;
+  object-fit: contain;
+}
+
+.about-us__image--shrimp img {
+  width: 240px;
+  height: 160px;
+  object-fit: contain;
+}
+
+.about-us__button {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  min-height: 64px;
+  padding: 12px 32px;
+  border-radius: 32px 0 0 32px;
+  background-color: var(--secondary-color);
+  color: var(--color-white);
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.about-us__button:hover {
+  background-color: var(--black-300);
+}
+
+.about-us__content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 64px;
+}
+
+/* Tablet: images side by side above the copy; the tab hides (no gap to sit in). */
+@media screen and (max-width: 1024px) {
+  .about-us {
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .about-us__images {
+    flex-direction: row;
+  }
+
+  .about-us__image--salmon {
+    border-bottom: none;
+    border-right: 8px solid var(--color-cream);
+  }
+
+  .about-us__button {
+    display: none;
+  }
+}
+
+/* Phone: images stacked again, the tab returns between them. */
+@media screen and (max-width: 750px) {
+  .about-us__images {
+    flex-direction: column;
+  }
+
+  .about-us__image--salmon {
+    border-right: none;
+    border-bottom: 8px solid var(--color-cream);
+  }
+
+  .about-us__button {
+    display: flex;
+  }
+
+  .about-us__content {
+    padding: 40px 20px;
+  }
+}
+
+@media screen and (max-width: 550px) {
+  .about-us__image {
+    justify-content: center;
+    padding: 32px 20px;
+  }
+
+  .about-us__image--salmon img,
+  .about-us__image--shrimp img {
+    width: 50%;
+    height: 160px;
+  }
+}
