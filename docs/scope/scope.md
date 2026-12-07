@@ -14,7 +14,7 @@ _These are recommendations to keep your build orderly, not requirements. Spec 00
 | 1 | Project setup (01-02) | Milestone 1 | in-progress |
 | 2 | Header and navbar (01-03) | Milestone 1 | in-progress |
 | 3 | Hero section (01-04) | Milestone 2 | in-progress |
-| 4 | About us section (01-05) | Milestone 2 | planned |
+| 4 | About us section (01-05) | Milestone 2 | in-progress |
 | 5 | Popular foods section (01-06) | Milestone 2 | planned |
 | 6 | Animations (01-07) | Milestone 2 | planned |
 | 7 | Trending section (01-08) | Milestone 2 | planned |
@@ -46,10 +46,12 @@ Sushi image, Japanese characters, headline, copy, two actions and a customer tes
 - [ ] Verify it: `/check verify hero section`
 Spec 0027 · code in `index.html`, `css/sections/hero.css`
 
-### 4. About us section (01-05)
+### 4. About us section (01-05) · in-progress
 Two sushi images, a Learn More button and the mission copy, with the shared text helpers.
 **Done when:** the section follows the hero and stacks at phone width.
-- [ ] Build it: `/develop about us section`
+- [x] Build it: `/develop about us section`
+- [ ] Verify it: `/check verify about us section`
+Spec 0027 · code in `index.html`, `css/sections/about.css`, text helpers in `css/style.css`
 
 ### 5. Popular foods section (01-06)
 Category filters and food cards (image, name, rating, price) with one active card.

@@ -1,7 +1,7 @@
 /* Section stylesheets. Each import is switched on when its lesson is built. */
 @import "./sections/header.css";
 @import "./sections/hero.css";
-/* @import "./sections/about.css"; */
+@import "./sections/about.css";
 /* @import "./sections/popular.css"; */
 /* @import "./sections/trending.css"; */
 /* @import "./sections/subscribe.css"; */
@@ -72,4 +72,39 @@ img {
   display: flex;
   justify-content: space-between;
   align-items: center;
+}
+
+/* Shared text helpers (lesson 01-05), reused by about, trending and others. */
+.sushi__subtitle {
+  font-size: 18px;
+  letter-spacing: -0.01em;
+  color: var(--primary-color);
+}
+
+.sushi__title {
+  margin-top: 16px;
+  font-family: var(--font-display);
+  font-size: 64px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--secondary-color);
+}
+
+.sushi__description {
+  margin: 32px 0;
+  font-size: 18px;
+  line-height: 36px;
+  letter-spacing: -0.01em;
+  color: var(--black-300);
+}
+
+@media screen and (max-width: 750px) {
+  .sushi__title {
+    font-size: 40px;
+  }
+
+  .sushi__description {
+    font-size: 16px;
+    line-height: 28px;
+  }
 }
