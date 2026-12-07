@@ -3,7 +3,9 @@ import * as THREE from 'three';
 // One Three.js "stage" per canvas, built the course way: scene, camera, renderer, then a
 // requestAnimationFrame loop that renders every frame. On top of the course basics it
 // caps the pixel ratio, follows the canvas size, pauses when nobody can see it and cleans up.
-export function createStage(canvas, { fov = 35, cameraZ = 6, alpha = true, lowPower = false } = {}) {
+// onFail(error) is called once if a frame throws or the browser takes the WebGL context away,
+// so the caller can run its full stop and bring the 2D picture back.
+export function createStage(canvas, { fov = 35, cameraZ = 6, alpha = true, lowPower = false, onFail = null } = {}) {
   const scene = new THREE.Scene();
 
   // PerspectiveCamera(fov, aspect, near, far), moved back on z so it is not inside the objects.
@@ -41,25 +43,44 @@ export function createStage(canvas, { fov = 35, cameraZ = 6, alpha = true, lowPo
   let onScreen = true;
   let firstFrameDone = false;
   let onFirstFrame = null;
+  let failed = false;
+  let disposed = false;
   const clock = new THREE.Clock();
+
+  function fail(error) {
+    if (failed || disposed) return;
+    failed = true;
+    pause();
+    onFail?.(error);
+  }
 
   function tick() {
     frameId = requestAnimationFrame(tick);
-    const delta = Math.min(clock.getDelta(), 0.1);
-    onFrame?.(delta, clock.elapsedTime);
-    renderer.render(scene, camera);
+    try {
+      const delta = Math.min(clock.getDelta(), 0.1);
+      onFrame?.(delta, clock.elapsedTime);
+      renderer.render(scene, camera);
+    } catch (error) {
+      fail(error);
+      return;
+    }
+    // Only now is a real 3D frame on screen, so only now may the caller hide the 2D picture.
     if (!firstFrameDone) {
       firstFrameDone = true;
       onFirstFrame?.();
     }
   }
 
+  // The GPU can drop the context (driver reset, too many tabs). Treat it as a failure: full stop.
+  const onContextLost = () => fail(new Error('WebGL context lost'));
+  canvas.addEventListener('webglcontextlost', onContextLost);
+
   function shouldRun() {
     return onScreen && !document.hidden;
   }
 
   function play() {
-    if (frameId || !shouldRun()) return;
+    if (frameId || failed || disposed || !shouldRun()) return;
     clock.getDelta(); // do not jump after a pause
     frameId = requestAnimationFrame(tick);
   }
@@ -88,7 +109,10 @@ export function createStage(canvas, { fov = 35, cameraZ = 6, alpha = true, lowPo
       play();
     },
     dispose() {
+      if (disposed) return;
+      disposed = true;
       pause();
+      canvas.removeEventListener('webglcontextlost', onContextLost); // forceContextLoss below fires it
       document.removeEventListener('visibilitychange', onVisibility);
       intersectionObserver.disconnect();
       resizeObserver.disconnect();
