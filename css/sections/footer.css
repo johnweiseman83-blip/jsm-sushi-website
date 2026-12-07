@@ -1,0 +1,77 @@
+/* Footer block (BEM): logo, the same section links as the header, social icons. */
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px 40px;
+  background-color: var(--color-white);
+}
+
+.footer__logo {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--secondary-color);
+}
+
+.footer__logo-accent {
+  color: var(--primary-color);
+}
+
+.footer__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 64px;
+  list-style: none;
+}
+
+.footer__link {
+  font-size: 16px;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.footer__link:hover {
+  color: var(--primary-color);
+}
+
+.footer__social {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+
+.footer__social-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background-color: var(--secondary-color);
+}
+
+.footer__social-icon img {
+  width: 45%;
+  height: 45%;
+  object-fit: contain;
+}
+
+/* Phone: everything stacks and centres. */
+@media screen and (max-width: 750px) {
+  .footer {
+    flex-direction: column;
+    gap: 28px;
+    padding: 32px 20px;
+    text-align: center;
+  }
+
+  .footer__nav {
+    justify-content: center;
+    gap: 20px 32px;
+  }
+}

@@ -9,6 +9,28 @@ AOS.init({
   disable: () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
 });
 
+// Subscribe form: nothing is ever sent or stored. A valid address just gets a thank you in the page.
+const subscribeForm = document.querySelector('.subscribe__form');
+const subscribeMessage = document.querySelector('.subscribe__message');
+
+if (subscribeForm && subscribeMessage) {
+  subscribeForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const email = subscribeForm.elements.email;
+
+    if (!email.checkValidity()) {
+      email.setAttribute('aria-invalid', 'true');
+      subscribeMessage.textContent = 'Please enter a valid email address.';
+      email.focus();
+      return;
+    }
+
+    email.removeAttribute('aria-invalid');
+    subscribeMessage.textContent = 'Thank you! This is a demo site, so your address was not sent anywhere.';
+    subscribeForm.reset();
+  });
+}
+
 // Mobile menu: the menu button opens and closes the header links on narrow screens.
 const toggle = document.querySelector('.header__toggle');
 const menu = document.getElementById('header-menu');

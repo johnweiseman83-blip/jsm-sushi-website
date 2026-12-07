@@ -4,8 +4,8 @@
 @import "./sections/about.css";
 @import "./sections/popular.css";
 @import "./sections/trending.css";
-/* @import "./sections/subscribe.css"; */
-/* @import "./sections/footer.css"; */
+@import "./sections/subscribe.css";
+@import "./sections/footer.css";
 
 /* Shared design tokens (see docs/design.md). */
 :root {
@@ -26,6 +26,7 @@
   --line-soft: rgba(2, 2, 2, 0.1);
   --glass-fill: rgba(255, 255, 255, 0.05);
   --glass-line: rgba(255, 255, 255, 0.2);
+  --glass-strong: rgba(255, 255, 255, 0.8);
 }
 
 *,

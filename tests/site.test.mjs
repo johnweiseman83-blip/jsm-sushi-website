@@ -11,9 +11,8 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
 const BASE = '/jsm-sushi-website/';
 
-// The page sections built so far, in course order. Add one each lesson:
-// header, hero, about-us, popular-foods, trending, subscribe, footer.
-const EXPECTED_SECTIONS = ['header', 'hero', 'about-us', 'popular-foods', 'trending'];
+// The seven page sections, in course order.
+const EXPECTED_SECTIONS = ['header', 'hero', 'about-us', 'popular-foods', 'trending', 'subscribe', 'footer'];
 
 let html = '';
 let cssFiles = [];
@@ -74,6 +73,27 @@ test('every img has non empty alt text', () => {
     const alt = img.match(/\balt="([^"]*)"/);
     assert.ok(alt && alt[1].trim() !== '', `img without alt text: ${img}`);
   }
+});
+
+test('every in page link points at an element id that exists', () => {
+  const ids = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]));
+  const targets = [...html.matchAll(/\bhref="#([^"]*)"/g)].map((match) => match[1]);
+  assert.ok(targets.length > 0, 'expected at least one in page link');
+  for (const target of targets) {
+    assert.ok(target !== '' && ids.has(target), `link href="#${target}" has no matching id`);
+  }
+});
+
+test('the subscribe form can never send data', () => {
+  const forms = [...html.matchAll(/<form\b[^>]*>/g)].map((match) => match[0]);
+  assert.equal(forms.length, 1, 'expected exactly one form (subscribe)');
+  assert.match(forms[0], /\bmethod="dialog"/, 'subscribe form must use method="dialog"');
+  assert.doesNotMatch(forms[0], /\baction=/, 'subscribe form must not have an action');
+
+  const js = readFileSync(join(root, 'js', 'script.js'), 'utf8');
+  assert.match(js, /preventDefault\(\)/, 'submit handler must prevent the default');
+  assert.doesNotMatch(js, /\bfetch\(|XMLHttpRequest|sendBeacon|localStorage|sessionStorage|indexedDB|document\.cookie/,
+    'script must not make requests or store anything');
 });
 
 test('AOS starts exactly once, with its styles in the build', () => {

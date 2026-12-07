@@ -232,7 +232,50 @@
           </div>
         </div>
       </section>
+
+      <section class="subscribe" id="services" aria-labelledby="subscribe-title">
+        <h2 class="subscribe__title" id="subscribe-title" data-aos="flip-down">
+          Get offers straight <br />to your inbox
+        </h2>
+        <p class="subscribe__text" data-aos="fade-up">Sign up for the Sushiman newsletter</p>
+
+        <!-- method="dialog" means the browser never sends this form anywhere, even if the script fails. -->
+        <form class="subscribe__form" method="dialog" data-aos="fade-up" novalidate>
+          <label class="sr-only" for="subscribe-email">Email address</label>
+          <input
+            class="subscribe__input"
+            id="subscribe-email"
+            name="email"
+            type="email"
+            placeholder="Enter your email address"
+            autocomplete="email"
+            aria-describedby="subscribe-message"
+            required
+          />
+          <button class="subscribe__button" type="submit">Get Started</button>
+        </form>
+        <p class="subscribe__message" id="subscribe-message" role="status" aria-live="polite"></p>
+      </section>
     </main>
+
+    <footer class="footer">
+      <a class="footer__logo" href="#top"><span class="footer__logo-accent">Sushi</span>man</a>
+
+      <nav aria-label="Footer">
+        <ul class="footer__nav">
+          <li><a class="footer__link" href="#menu">Menu</a></li>
+          <li><a class="footer__link" href="#food">Food</a></li>
+          <li><a class="footer__link" href="#services">Services</a></li>
+          <li><a class="footer__link" href="#about-us">About Us</a></li>
+        </ul>
+      </nav>
+
+      <ul class="footer__social" aria-label="Social media">
+        <li class="footer__social-icon"><img src="./assets/facebook.svg" alt="Facebook" width="19" height="19" /></li>
+        <li class="footer__social-icon"><img src="./assets/instagram.svg" alt="Instagram" width="19" height="19" /></li>
+        <li class="footer__social-icon"><img src="./assets/twitter.svg" alt="Twitter" width="19" height="19" /></li>
+      </ul>
+    </footer>
 
     <script type="module" src="./js/script.js"></script>
   </body>
