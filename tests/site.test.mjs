@@ -26,6 +26,16 @@ before(async () => {
   jsFiles = built.filter((name) => name.endsWith('.js')).map((name) => join(dist, 'assets', name));
 });
 
+// The JS file index.html loads first (its one module script).
+function entryChunk() {
+  const scripts = [...html.matchAll(/<script\b[^>]*\bsrc="([^"]+)"/g)].map((match) => match[1]);
+  assert.equal(scripts.length, 1, 'expected one script in index.html');
+  return toDistPath(scripts[0], dist);
+}
+
+// A three.js build always carries these warning prefixes.
+const THREE_SIGNATURE = /THREE\.WebGLRenderer/;
+
 function isLocal(ref) {
   return ref !== '' && !/^(?:[a-z]+:|\/\/|#)/i.test(ref);
 }
@@ -96,13 +106,44 @@ test('the subscribe form can never send data', () => {
     'script must not make requests or store anything');
 });
 
+test('three.js is not in the first JS chunk; it loads from its own dynamic chunk', () => {
+  const entry = readFileSync(entryChunk(), 'utf8');
+  assert.doesNotMatch(entry, THREE_SIGNATURE, 'three.js leaked into the first chunk');
+
+  const threeChunks = jsFiles.filter((file) => THREE_SIGNATURE.test(readFileSync(file, 'utf8')));
+  assert.equal(threeChunks.length, 1, 'expected three.js in exactly one separate chunk');
+  const threeName = threeChunks[0].split('/').pop();
+  assert.match(entry, new RegExp(`import\\(\`\\./${threeName.replace('.', '\\.')}\``), 'first chunk should load three.js with import()');
+
+  // Nothing in the HTML may fetch it early (phones must never download it).
+  assert.doesNotMatch(html, new RegExp(threeName.replace('.', '\\.')), 'index.html must not reference the three.js chunk');
+});
+
+test('the 3D modules make no network requests (no models, no textures)', () => {
+  const dir = join(root, 'js', 'three');
+  const files = readdirSync(dir).filter((name) => name.endsWith('.js'));
+  assert.ok(files.length > 0, 'expected js/three modules');
+  for (const name of files) {
+    const code = readFileSync(join(dir, name), 'utf8');
+    assert.doesNotMatch(code, /Loader\b|\bfetch\(|XMLHttpRequest|https?:\/\/|\.(?:glb|gltf|png|jpe?g|webp|hdr)\b/, `${name} must not load files`);
+    assert.doesNotMatch(code, /lil-gui|OrbitControls/, `${name} must not ship tuning tools or orbit controls`);
+  }
+});
+
+test('the 2D hero picture stays in the built HTML as the fallback', () => {
+  const heroImage = html.match(/<div class="hero__image">([\s\S]*?)<\/div>/);
+  assert.ok(heroImage, 'hero picture area missing');
+  assert.match(heroImage[1], /<img\b[^>]*src="[^"]*sushi-1[^"]*\.png"/, 'hero sushi picture missing');
+  assert.doesNotMatch(html, /<canvas\b/, 'canvases are made by script on desktop only, never in the HTML');
+});
+
 test('AOS starts exactly once, with its styles in the build', () => {
   // The source calls AOS.init once.
   const source = readFileSync(join(root, 'js', 'script.js'), 'utf8');
   assert.equal(source.match(/\bAOS\.init\(/g)?.length ?? 0, 1, 'js/script.js should call AOS.init once');
 
-  // In the minified bundle that call is the only `.init({` and it carries the options.
-  const js = jsFiles.map((file) => readFileSync(file, 'utf8')).join('\n');
+  // In the first chunk (where script.js lives) that call is the only `.init({` and it carries the options.
+  const js = readFileSync(entryChunk(), 'utf8');
   const calls = js.match(/\.init\(\{[^}]*\}/g) ?? [];
   assert.equal(calls.length, 1, `expected one AOS init call in the built JS, found ${calls.length}`);
   assert.match(calls[0], /duration:/);
