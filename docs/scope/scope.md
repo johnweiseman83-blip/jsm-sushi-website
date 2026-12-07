@@ -15,7 +15,7 @@ _These are recommendations to keep your build orderly, not requirements. Spec 00
 | 2 | Header and navbar (01-03) | Milestone 1 | in-progress |
 | 3 | Hero section (01-04) | Milestone 2 | in-progress |
 | 4 | About us section (01-05) | Milestone 2 | in-progress |
-| 5 | Popular foods section (01-06) | Milestone 2 | planned |
+| 5 | Popular foods section (01-06) | Milestone 2 | in-progress |
 | 6 | Animations (01-07) | Milestone 2 | planned |
 | 7 | Trending section (01-08) | Milestone 2 | planned |
 | 8 | Newsletter and footer (01-09) | Milestone 2 | planned |
@@ -53,10 +53,12 @@ Two sushi images, a Learn More button and the mission copy, with the shared text
 - [ ] Verify it: `/check verify about us section`
 Spec 0027 · code in `index.html`, `css/sections/about.css`, text helpers in `css/style.css`
 
-### 5. Popular foods section (01-06)
+### 5. Popular foods section (01-06) · in-progress
 Category filters and food cards (image, name, rating, price) with one active card.
 **Done when:** cards render as `article`s, the active card stands out, filters wrap or scroll on phones.
-- [ ] Build it: `/develop popular foods section`
+- [x] Build it: `/develop popular foods section` (categories are a display list; real filtering is not built and would need a decision first)
+- [ ] Verify it: `/check verify popular foods section`
+Spec 0027 · code in `index.html`, `css/sections/popular.css`
 
 ### 6. Animations (01-07)
 AOS scroll animations on header, hero, about and popular.

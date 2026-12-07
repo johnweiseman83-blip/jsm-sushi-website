@@ -13,7 +13,7 @@ const BASE = '/jsm-sushi-website/';
 
 // The page sections built so far, in course order. Add one each lesson:
 // header, hero, about-us, popular-foods, trending, subscribe, footer.
-const EXPECTED_SECTIONS = ['header', 'hero', 'about-us'];
+const EXPECTED_SECTIONS = ['header', 'hero', 'about-us', 'popular-foods'];
 
 let html = '';
 let cssFiles = [];

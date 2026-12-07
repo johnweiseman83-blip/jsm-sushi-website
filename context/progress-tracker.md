@@ -8,10 +8,10 @@
 | 01-03 | Header and navbar | built, audited (milestone 1) |
 | 01-04 | Hero | built, `npm test` passes |
 | 01-05 | About us | built, `npm test` passes |
-| 01-06 | Popular foods | planned |
+| 01-06 | Popular foods | built, `npm test` passes |
 | 01-07 | AOS animations | planned |
 | 01-08 | Trending | planned |
 | 01-09 | Subscribe and footer | planned |
 | 01-10 | Deployment | Pages workflow written; goes live after the first merge |
 
-**Next:** lesson 01-06, popular foods.
+**Next:** lesson 01-07, AOS animations.

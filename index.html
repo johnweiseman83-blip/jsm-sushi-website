@@ -112,6 +112,73 @@
           </p>
         </div>
       </section>
+
+      <section class="popular-foods" id="menu" aria-labelledby="popular-title">
+        <h2 class="popular-foods__title" id="popular-title">Popular Food / <span lang="ja">人気</span></h2>
+
+        <ul class="popular-foods__categories sushi__hide-scrollbar" aria-label="Food categories">
+          <li class="popular-foods__category popular-foods__category--current">All</li>
+          <li class="popular-foods__category">
+            <img src="./assets/sushi-9.png" alt="Sushi" width="36" height="36" aria-hidden="true" />
+            Sushi
+          </li>
+          <li class="popular-foods__category">
+            <img src="./assets/sushi-8.png" alt="Ramen" width="36" height="36" aria-hidden="true" />
+            Ramen
+          </li>
+          <li class="popular-foods__category">
+            <img src="./assets/sushi-7.png" alt="Udon" width="36" height="36" aria-hidden="true" />
+            Udon
+          </li>
+          <li class="popular-foods__category">
+            <img src="./assets/sushi-6.png" alt="Dango" width="36" height="36" aria-hidden="true" />
+            Dango
+          </li>
+        </ul>
+
+        <div class="popular-foods__catalogue">
+          <article class="popular-foods__card">
+            <img class="popular-foods__card-image" src="./assets/sushi-12.png" alt="Tamago nigiri wrapped in seaweed" width="110" height="84" />
+            <h3 class="popular-foods__card-title">Chezu Sushi</h3>
+            <div class="popular-foods__card-details flex-between">
+              <p class="popular-foods__card-rating">
+                <img src="./assets/star.svg" alt="Star" width="24" height="24" aria-hidden="true" />
+                <span class="sr-only">Rated</span> 4.9
+              </p>
+              <p class="popular-foods__card-price">$21.00</p>
+            </div>
+          </article>
+
+          <article class="popular-foods__card popular-foods__card--featured">
+            <img class="popular-foods__card-image" src="./assets/sushi-11.png" alt="Tuna nigiri" width="214" height="160" />
+            <h3 class="popular-foods__card-title">Original Sushi</h3>
+            <div class="popular-foods__card-details flex-between">
+              <p class="popular-foods__card-rating">
+                <img src="./assets/star.svg" alt="Star" width="32" height="32" aria-hidden="true" />
+                <span class="sr-only">Rated</span> 5.0
+              </p>
+              <p class="popular-foods__card-price">$19.00</p>
+            </div>
+          </article>
+
+          <article class="popular-foods__card">
+            <img class="popular-foods__card-image" src="./assets/sushi-10.png" alt="A bowl of ramen noodles" width="110" height="84" />
+            <h3 class="popular-foods__card-title">Ramen Legendo</h3>
+            <div class="popular-foods__card-details flex-between">
+              <p class="popular-foods__card-rating">
+                <img src="./assets/star.svg" alt="Star" width="24" height="24" aria-hidden="true" />
+                <span class="sr-only">Rated</span> 4.7
+              </p>
+              <p class="popular-foods__card-price">$13.00</p>
+            </div>
+          </article>
+        </div>
+
+        <a class="popular-foods__button" href="#food">
+          Explore Food
+          <img src="./assets/arrow-right.svg" alt="Arrow" width="14" height="14" aria-hidden="true" />
+        </a>
+      </section>
     </main>
 
     <script type="module" src="./js/script.js"></script>

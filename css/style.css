@@ -2,7 +2,7 @@
 @import "./sections/header.css";
 @import "./sections/hero.css";
 @import "./sections/about.css";
-/* @import "./sections/popular.css"; */
+@import "./sections/popular.css";
 /* @import "./sections/trending.css"; */
 /* @import "./sections/subscribe.css"; */
 /* @import "./sections/footer.css"; */
@@ -24,6 +24,8 @@
   --color-white: #ffffff;
   --color-cream: #fff0de;
   --line-soft: rgba(2, 2, 2, 0.1);
+  --glass-fill: rgba(255, 255, 255, 0.05);
+  --glass-line: rgba(255, 255, 255, 0.2);
 }
 
 *,
@@ -72,6 +74,28 @@ img {
   display: flex;
   justify-content: space-between;
   align-items: center;
+}
+
+/* Text kept for screen readers but hidden on screen. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* A row that scrolls sideways on its own without showing a scrollbar. */
+.sushi__hide-scrollbar {
+  scrollbar-width: none;
+}
+
+.sushi__hide-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 /* Shared text helpers (lesson 01-05), reused by about, trending and others. */
