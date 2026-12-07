@@ -1,0 +1,28 @@
+# Design
+
+Taken from the JS Mastery course design, followed closely (owner decision 2026-12-07). The CSS variables live in `css/style.css`.
+
+## Colors
+
+| Token | Hex | Role |
+|---|---|---|
+| Primary | `#b1454a` | brand red: logo block, mobile nav, buttons, accents |
+| Secondary | `#121212` | main text |
+| Black 200 / 300 / 400 / 500 | `#020202` / `#333333` / `#1f1e31` / `#555555` | darker text and panels |
+| Gray 100 | `#888888` | soft text, borders |
+| White | `#ffffff` | text on red |
+| Cream | `#fff0de` | page background |
+
+Contrast: white on primary is about 6.3 to 1 and secondary on cream is far above 4.5 to 1, so both pass WCAG AA for normal text. Gray 100 on cream is low (about 3 to 1): keep it for large text or decoration only.
+
+## Fonts
+
+- **Playfair Display** (400, 600, 700): logo and headings. Section titles 64 px, weight 600.
+- **Plus Jakarta Sans** (400, 500, 600): body, links, buttons. Body 18 px, line height 36 px; nav links 16 px, weight 500, uppercase.
+
+## Spacing and layout
+
+- Page caps at 1280 px, centered.
+- Common steps: 16, 20, 24, 32, 64 px. Header padding 20 px; nav link gap 64 px; text blocks 32 px apart.
+- Header: logo block and menu side by side in a 1 to 1.236 ratio.
+- Breakpoints from the course: 1060, 1024, 900 (header menu becomes a dropdown), 750 and 550 px.
