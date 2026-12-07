@@ -17,13 +17,14 @@ const EXPECTED_SECTIONS = ['header', 'hero', 'about-us', 'popular-foods'];
 
 let html = '';
 let cssFiles = [];
+let jsFiles = [];
 
 before(async () => {
   await build({ root, logLevel: 'warn' });
   html = readFileSync(join(dist, 'index.html'), 'utf8');
-  cssFiles = readdirSync(join(dist, 'assets'))
-    .filter((name) => name.endsWith('.css'))
-    .map((name) => join(dist, 'assets', name));
+  const built = readdirSync(join(dist, 'assets'));
+  cssFiles = built.filter((name) => name.endsWith('.css')).map((name) => join(dist, 'assets', name));
+  jsFiles = built.filter((name) => name.endsWith('.js')).map((name) => join(dist, 'assets', name));
 });
 
 function isLocal(ref) {
@@ -73,4 +74,22 @@ test('every img has non empty alt text', () => {
     const alt = img.match(/\balt="([^"]*)"/);
     assert.ok(alt && alt[1].trim() !== '', `img without alt text: ${img}`);
   }
+});
+
+test('AOS starts exactly once, with its styles in the build', () => {
+  // The source calls AOS.init once.
+  const source = readFileSync(join(root, 'js', 'script.js'), 'utf8');
+  assert.equal(source.match(/\bAOS\.init\(/g)?.length ?? 0, 1, 'js/script.js should call AOS.init once');
+
+  // In the minified bundle that call is the only `.init({` and it carries the options.
+  const js = jsFiles.map((file) => readFileSync(file, 'utf8')).join('\n');
+  const calls = js.match(/\.init\(\{[^}]*\}/g) ?? [];
+  assert.equal(calls.length, 1, `expected one AOS init call in the built JS, found ${calls.length}`);
+  assert.match(calls[0], /duration:/);
+  assert.match(calls[0], /offset:/);
+  assert.match(calls[0], /prefers-reduced-motion/);
+
+  const css = cssFiles.map((file) => readFileSync(file, 'utf8')).join('\n');
+  assert.match(css, /\[data-aos\]/, 'AOS styles missing from the built CSS');
+  assert.match(html, /data-aos="/, 'no element in the page is animated');
 });

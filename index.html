@@ -16,7 +16,7 @@
   </head>
   <body>
     <header class="header" id="top">
-      <nav class="header__nav" aria-label="Main">
+      <nav class="header__nav" aria-label="Main" data-aos="fade-down">
         <a class="header__logo" href="#top">
           <span class="header__logo-text">Sushiman</span>
         </a>
@@ -47,16 +47,17 @@
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero__image">
           <img
+            data-aos="fade-up"
             src="./assets/sushi-1.png"
             alt="Chopsticks lifting a piece of tuna nigiri"
             width="912"
             height="928"
           />
-          <p class="hero__kanji" lang="ja">日<br />本<br />食</p>
+          <p class="hero__kanji" lang="ja" data-aos="fade-up">日<br />本<br />食</p>
         </div>
 
         <div class="hero__content">
-          <div class="hero__info">
+          <div class="hero__info" data-aos="fade-left">
             <h1 class="hero__title" id="hero-title">Feel the taste of Japanese food</h1>
             <p class="hero__text">
               Enjoy the most loved Japanese dishes, wherever you are and whenever you like.
@@ -71,7 +72,7 @@
             </div>
           </div>
 
-          <div class="hero__testimonial">
+          <div class="hero__testimonial" data-aos="fade-up">
             <p class="hero__customers">
               <span class="hero__customers-count">24<span class="hero__customers-plus">k+</span></span>
               <span class="hero__customers-label">Happy Customers</span>
@@ -90,7 +91,7 @@
       <section class="about-us" id="about-us" aria-labelledby="about-title">
         <div class="about-us__images">
           <div class="about-us__image about-us__image--salmon">
-            <img src="./assets/sushi-3.png" alt="A thick slice of fresh salmon" width="225" height="200" />
+            <img data-aos="fade-right" src="./assets/sushi-3.png" alt="A thick slice of fresh salmon" width="225" height="200" />
           </div>
 
           <a class="about-us__button" href="#menu">
@@ -99,11 +100,11 @@
           </a>
 
           <div class="about-us__image about-us__image--shrimp">
-            <img src="./assets/sushi-2.png" alt="A piece of shrimp nigiri" width="240" height="160" />
+            <img data-aos="fade-right" src="./assets/sushi-2.png" alt="A piece of shrimp nigiri" width="240" height="160" />
           </div>
         </div>
 
-        <div class="about-us__content">
+        <div class="about-us__content" data-aos="fade-left">
           <p class="sushi__subtitle">About Us / <span lang="ja">私たちに関しては</span></p>
           <h2 class="sushi__title" id="about-title">We bring the real taste of Japan to your table.</h2>
           <p class="sushi__description">
@@ -114,9 +115,9 @@
       </section>
 
       <section class="popular-foods" id="menu" aria-labelledby="popular-title">
-        <h2 class="popular-foods__title" id="popular-title">Popular Food / <span lang="ja">人気</span></h2>
+        <h2 class="popular-foods__title" id="popular-title" data-aos="flip-up">Popular Food / <span lang="ja">人気</span></h2>
 
-        <ul class="popular-foods__categories sushi__hide-scrollbar" aria-label="Food categories">
+        <ul class="popular-foods__categories sushi__hide-scrollbar" aria-label="Food categories" data-aos="fade-up">
           <li class="popular-foods__category popular-foods__category--current">All</li>
           <li class="popular-foods__category">
             <img src="./assets/sushi-9.png" alt="Sushi" width="36" height="36" aria-hidden="true" />
@@ -136,7 +137,7 @@
           </li>
         </ul>
 
-        <div class="popular-foods__catalogue">
+        <div class="popular-foods__catalogue" data-aos="fade-up">
           <article class="popular-foods__card">
             <img class="popular-foods__card-image" src="./assets/sushi-12.png" alt="Tamago nigiri wrapped in seaweed" width="110" height="84" />
             <h3 class="popular-foods__card-title">Chezu Sushi</h3>

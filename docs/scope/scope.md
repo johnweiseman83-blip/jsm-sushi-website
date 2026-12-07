@@ -16,7 +16,7 @@ _These are recommendations to keep your build orderly, not requirements. Spec 00
 | 3 | Hero section (01-04) | Milestone 2 | in-progress |
 | 4 | About us section (01-05) | Milestone 2 | in-progress |
 | 5 | Popular foods section (01-06) | Milestone 2 | in-progress |
-| 6 | Animations (01-07) | Milestone 2 | planned |
+| 6 | Animations (01-07) | Milestone 2 | in-progress |
 | 7 | Trending section (01-08) | Milestone 2 | planned |
 | 8 | Newsletter and footer (01-09) | Milestone 2 | planned |
 | 9 | Deployment (01-10) | Milestone 3 | planned |
@@ -60,10 +60,12 @@ Category filters and food cards (image, name, rating, price) with one active car
 - [ ] Verify it: `/check verify popular foods section`
 Spec 0027 · code in `index.html`, `css/sections/popular.css`
 
-### 6. Animations (01-07)
+### 6. Animations (01-07) · in-progress
 AOS scroll animations on header, hero, about and popular.
 **Done when:** AOS starts once and the animations play after a hard reload; the test checks AOS starts once.
-- [ ] Build it: `/develop animations`
+- [x] Build it: `/develop animations` (off for visitors who ask for reduced motion)
+- [ ] Verify it: `/check verify animations`
+Spec 0027 · code in `js/script.js`, `data-aos` attributes in `index.html`
 
 ### 7. Trending section (01-08)
 Paired trending sushi and trending drinks layouts with lists, images, arrows and a Discover control.

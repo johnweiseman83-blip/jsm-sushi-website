@@ -1,5 +1,11 @@
 /* Header block (BEM): .header, .header__nav, .header__logo, .header__menu, .header__toggle */
 
+/* Keeps the mobile dropdown above later sections, even after AOS leaves a transform on the nav. */
+.header {
+  position: relative;
+  z-index: 20;
+}
+
 .header__nav {
   position: relative;
   display: flex;
