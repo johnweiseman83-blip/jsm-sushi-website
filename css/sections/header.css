@@ -1,0 +1,104 @@
+/* Header block (BEM): .header, .header__nav, .header__logo, .header__menu, .header__toggle */
+
+.header__nav {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+}
+
+.header__logo {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding: 20px 20px 20px 50px;
+  background-color: var(--primary-color);
+}
+
+.header__logo-text {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--color-white);
+}
+
+.header__menu {
+  flex: 1.236;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 64px;
+  padding: 20px;
+  list-style: none;
+}
+
+.header__link {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 20px;
+  text-transform: uppercase;
+  color: var(--secondary-color);
+}
+
+.header__link:hover {
+  color: var(--primary-color);
+}
+
+.header__search img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.header__toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* Tablet and phone: the links move into a dropdown opened by the menu button. */
+@media screen and (max-width: 900px) {
+  .header__nav {
+    background-color: var(--primary-color);
+  }
+
+  .header__logo {
+    padding-left: 20px;
+  }
+
+  .header__toggle {
+    display: flex;
+  }
+
+  .header__menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 10;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+    padding: 24px 20px;
+    background-color: var(--primary-color);
+  }
+
+  .header__menu--open {
+    display: flex;
+  }
+
+  .header__link,
+  .header__link:hover {
+    color: var(--color-white);
+  }
+
+  /* The dark search icon is unreadable on the red panel, so the phone menu shows links only. */
+  .header__search {
+    display: none;
+  }
+}
