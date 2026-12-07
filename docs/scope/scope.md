@@ -20,6 +20,7 @@ _These are recommendations to keep your build orderly, not requirements. Spec 00
 | 7 | Trending section (01-08) | Milestone 2 | in-progress |
 | 8 | Newsletter and footer (01-09) | Milestone 2 | in-progress |
 | 10 | Desktop 3D layer (R03) | Milestone 2b | in-progress |
+| 11 | Real photos, gallery and credits | Milestone 2c | in-progress |
 | 9 | Deployment (01-10) | Milestone 3 | planned |
 
 ## Milestone 1: thin thread
@@ -90,6 +91,13 @@ Owner 2026-12-07: a vanilla Three.js turning nigiri with chopsticks in the hero 
 - [x] Build it: `/develop desktop 3D layer`
 - [ ] Verify it: `/check verify desktop 3D layer`
 Spec 0027 · code in `js/three/`, gate in `js/script.js`
+
+### 11. Real photos, gallery and credits · in-progress
+Owner 2026-12-07: 22 approved Wikimedia Commons photos replace the food illustrations; a masonry gallery with a dialog lightbox sits between Trending and Subscribe; every photo is credited.
+**Done when:** every food picture is a credited photo (WebP plus JPEG, sized, lazy below the hero), the gallery and lightbox work by mouse and keyboard at 375 and 1280 px, and `npm test` checks photos, credits and the dialog.
+- [x] Build it: `/develop real photos and gallery`
+- [ ] Verify it: `/check verify real photos and gallery`
+Spec 0027 · code in `assets/photos/`, `scripts/photos*.mjs`, `css/sections/gallery.css`, `js/gallery.js`, `CREDITS.md`
 
 ## Milestone 3: finish
 
