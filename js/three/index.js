@@ -3,6 +3,7 @@ import { createStage, addSoftLights } from './scene.js';
 import { createNigiri } from './nigiri.js';
 import { createChopsticks } from './chopsticks.js';
 import { createAmbience } from './ambience.js';
+import { HERO_CAMERA, HERO_ROOT_Y, HERO_BASE_TILT_X, heroScale } from './layout.js';
 
 // A canvas made only when 3D starts, so phones and the 2D fallback never have one.
 function makeCanvas(className) {
@@ -18,7 +19,7 @@ function startHero(heroImage) {
   const canvas = makeCanvas('hero__canvas');
   heroImage.prepend(canvas); // first child, so the Japanese characters still sit on top
 
-  const stage = createStage(canvas, { fov: 35, cameraZ: 6 });
+  const stage = createStage(canvas, { fov: HERO_CAMERA.fov, cameraZ: HERO_CAMERA.z });
   addSoftLights(stage.scene);
 
   // Root group: nigiri and chopsticks move together; the nigiri also turns on its own.
@@ -26,8 +27,8 @@ function startHero(heroImage) {
   const nigiri = createNigiri();
   const chopsticks = createChopsticks();
   root.add(nigiri, chopsticks);
-  root.position.set(0, -0.6, 0);
-  root.scale.setScalar(0.9);
+  root.position.set(0, HERO_ROOT_Y, 0);
+  root.scale.setScalar(heroScale(stage.camera.aspect));
   stage.scene.add(root);
   stage.camera.lookAt(root.position);
 
@@ -39,9 +40,10 @@ function startHero(heroImage) {
   };
   window.addEventListener('pointermove', onPointerMove, { passive: true });
 
-  const BASE_TILT_X = 0.35;
+  const BASE_TILT_X = HERO_BASE_TILT_X;
   stage.start(
     (delta) => {
+      root.scale.setScalar(heroScale(stage.camera.aspect)); // follows the column shape on resize
       nigiri.rotation.y += delta * 0.35;
       // Ease toward the pointer so the motion stays soft.
       root.rotation.y += (pointer.x * 0.35 - root.rotation.y) * 0.05;

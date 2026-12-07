@@ -130,6 +130,49 @@ test('the 3D modules make no network requests (no models, no textures)', () => {
   }
 });
 
+test('the 3D nigiri stays inside the hero camera view at desktop column shapes', async () => {
+  const THREE = await import('three');
+  const { createNigiri } = await import('../js/three/nigiri.js');
+  const { createChopsticks } = await import('../js/three/chopsticks.js');
+  const { HERO_CAMERA, HERO_ROOT_Y, HERO_BASE_TILT_X, heroScale } = await import('../js/three/layout.js');
+
+  // Same set up as js/three/index.js and scene.js.
+  const root = new THREE.Group();
+  const nigiri = createNigiri();
+  const chopsticks = createChopsticks();
+  root.add(nigiri, chopsticks);
+  root.position.set(0, HERO_ROOT_Y, 0);
+
+  // Hero column width over height: about 0.55 at 1024 px wide, up to about 0.9 on short wide screens.
+  for (const aspect of [0.5, 0.55, 0.7, 0.9, 1.1]) {
+    root.scale.setScalar(heroScale(aspect));
+    const camera = new THREE.PerspectiveCamera(HERO_CAMERA.fov, aspect, 0.1, 100);
+    camera.position.set(0, 0, HERO_CAMERA.z);
+    camera.lookAt(root.position); // index.js looks at the nigiri the same way
+    camera.updateMatrixWorld();
+
+    // Extremes of the turn and the pointer tilt (pointer adds up to 0.35 turn and 0.2 tilt).
+    const t = HERO_BASE_TILT_X;
+    for (const [tiltX, turnY, spin] of [[t - 0.2, -0.35, 0], [t + 0.2, 0.35, Math.PI / 2], [t, 0, Math.PI / 4], [t + 0.2, -0.35, Math.PI]]) {
+      root.rotation.set(tiltX, turnY, 0);
+      nigiri.rotation.y = spin;
+      root.updateMatrixWorld(true);
+      const box = new THREE.Box3().setFromObject(nigiri);
+      const left = new THREE.Vector3(box.min.x, box.min.y, box.max.z).project(camera).x;
+      const right = new THREE.Vector3(box.max.x, box.min.y, box.max.z).project(camera).x;
+      assert.ok(right - left >= 0.8, `nigiri too small at aspect ${aspect}: spans ${((right - left) * 50).toFixed(0)}% of the width`);
+      for (const x of [box.min.x, box.max.x]) {
+        for (const y of [box.min.y, box.max.y]) {
+          for (const z of [box.min.z, box.max.z]) {
+            const p = new THREE.Vector3(x, y, z).project(camera);
+            assert.ok(Math.abs(p.x) <= 1 && Math.abs(p.y) <= 1, `nigiri leaves the view at aspect ${aspect}: ${p.x.toFixed(2)}, ${p.y.toFixed(2)}`);
+          }
+        }
+      }
+    }
+  }
+});
+
 test('the 2D hero picture stays in the built HTML as the fallback', () => {
   const heroImage = html.match(/<div class="hero__image">([\s\S]*?)<\/div>/);
   assert.ok(heroImage, 'hero picture area missing');
