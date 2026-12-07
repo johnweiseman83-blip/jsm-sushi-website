@@ -15,6 +15,10 @@ Taken from the JS Mastery course design, followed closely (owner decision 2026-1
 
 Contrast: white on primary is about 6.3 to 1 and secondary on cream is far above 4.5 to 1, so both pass WCAG AA for normal text. Gray 100 on cream is low (about 3 to 1): keep it for large text or decoration only.
 
+## 3D look (desktop only, R03)
+
+A soft, toy like model in the course palette, never a photo look. Hero: a tuna nigiri (cream rice capsule, coral fish slice with pale stripes draped over it) with dark tipped wooden chopsticks from the upper left, on the red image column, turning slowly and leaning a little toward the pointer. Ambience: a few white rice grains and green leaves drifting slowly upward, visible on the cream areas only. Light: soft ambient fill plus one sun like directional light, no shadows. Matte rice, slight sheen on the fish. Colors and material values: `js/three/palette.js` (listed in `context/ui-tokens.md`).
+
 ## Fonts
 
 - **Playfair Display** (400, 600, 700): logo and headings. Section titles 64 px, weight 600.

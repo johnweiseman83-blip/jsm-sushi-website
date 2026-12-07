@@ -19,6 +19,7 @@ _These are recommendations to keep your build orderly, not requirements. Spec 00
 | 6 | Animations (01-07) | Milestone 2 | in-progress |
 | 7 | Trending section (01-08) | Milestone 2 | in-progress |
 | 8 | Newsletter and footer (01-09) | Milestone 2 | in-progress |
+| 10 | Desktop 3D layer (R03) | Milestone 2b | in-progress |
 | 9 | Deployment (01-10) | Milestone 3 | planned |
 
 ## Milestone 1: thin thread
@@ -80,6 +81,15 @@ Subscribe box (shows a message only, never sends an email anywhere) and the foot
 - [x] Build it: `/develop newsletter and footer`
 - [ ] Verify it: `/check verify newsletter and footer` (includes the 375 px and 1280 px browser check)
 Spec 0027 · code in `index.html`, `css/sections/subscribe.css`, `css/sections/footer.css`, `js/script.js`
+
+## Milestone 2b: desktop 3D layer
+
+### 10. Desktop 3D layer (R03) · in-progress
+Owner 2026-12-07: a vanilla Three.js turning nigiri with chopsticks in the hero and light floating ambience, desktop only, built the way the Vanilla Three.js course teaches.
+**Done when:** desktop shows the 3D with no console errors; phones, reduced motion and no WebGL show the flat design with nothing missing; `three` loads only after the page (AC-12).
+- [x] Build it: `/develop desktop 3D layer`
+- [ ] Verify it: `/check verify desktop 3D layer`
+Spec 0027 · code in `js/three/`, gate in `js/script.js`
 
 ## Milestone 3: finish
 

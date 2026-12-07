@@ -6,7 +6,7 @@ A one page sushi landing site, built lesson by lesson from the JS Mastery course
 
 - **Language / Runtime**: plain HTML, CSS and JavaScript; Node 24 for tooling
 - **Framework**: none; Vite is the dev server and build tool
-- **Key dependencies**: `aos` (scroll animations, the one runtime package), `vite` (dev only)
+- **Key dependencies**: `aos` (scroll animations), `three` (vanilla Three.js desktop 3D layer, lazy loaded; see `context/code-standards.md`), `vite` (dev only)
 - **Package manager**: npm
 - **Host**: GitHub Pages, built by `.github/workflows/pages.yml` on push to `main`
 

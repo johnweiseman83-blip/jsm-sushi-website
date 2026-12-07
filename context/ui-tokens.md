@@ -15,3 +15,13 @@ The live values are the CSS variables at the top of `css/style.css`; `docs/desig
 | `--color-cream` | `#fff0de` | page background |
 | `--font-display` | Playfair Display | headings, logo |
 | `--font-body` | Plus Jakarta Sans | body, links, buttons |
+
+3D colors and materials live in `js/three/palette.js` (keep in step with `docs/design.md`):
+
+| Name | Value | Material (roughness / metalness) |
+|---|---|---|
+| rice | `#fff0de` (cream) | 0.95 / 0 |
+| fish | `#ff7a66` (tuna coral), stripes `#ffd2c8` | 0.38 / 0.05 |
+| chopstick wood / top | `#b5703c` / `#121212` | 0.6 / 0 |
+| leaf | `#5b7f3a` | 0.8 / 0 |
+| rice grain (ambience) | `#ffffff` | 0.95 / 0 |

@@ -8,6 +8,8 @@
 
 **Sections, in order:** header with navigation, hero, about us, popular foods, trending, subscribe (newsletter), footer. AOS scroll animations; works at phone width.
 
+**3D layer (R03, owner 2026-12-07, AC-12):** on desktop a vanilla Three.js layer adds a turning 3D nigiri in the hero and a few floating rice grains and leaves; phones, reduced motion and no WebGL get the flat course design with nothing missing.
+
 **Not in scope:** any backend or data collection. The subscribe box never sends an email address anywhere.
 
 **Live address (after the first merge):** `https://johnweiseman83-blip.github.io/jsm-sushi-website/`
