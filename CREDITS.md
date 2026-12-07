@@ -1,0 +1,43 @@
+# Credits
+
+## Photos
+
+Every food photo on the page comes from [Wikimedia Commons](https://commons.wikimedia.org/).
+Each row names the Commons file, its author exactly as Commons credits them, its license and the source page.
+CC0 photos need no credit, but they are listed too so every shipped photo has a row.
+The photos are not endorsed by their authors. Changes made here: cropped and resized
+(by `scripts/photos.mjs`) and saved as WebP with a JPEG fallback.
+Photos under CC BY-SA keep that license in their changed form.
+
+| File in this repo | Commons file | Author | License | Source | What we changed |
+|---|---|---|---|---|---|
+| `assets/photos/hero-nigiri.webp` and `.jpg` | Sushi (14931027625).jpg | Tim Reckmann from Hamm, Deutschland | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [Commons file page](https://commons.wikimedia.org/wiki/File:Sushi_(14931027625).jpg) | Cropped and resized to 1200x1000, saved as WebP and JPEG |
+| `assets/photos/about-salmon-sashimi.webp` and `.jpg` | Salmon sashimi Yuichiro Haga.jpeg | Yuichiro Haga | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [Commons file page](https://commons.wikimedia.org/wiki/File:Salmon_sashimi_Yuichiro_Haga.jpeg) | Cropped and resized to 560x420, saved as WebP and JPEG |
+| `assets/photos/about-ebi-nigiri.webp` and `.jpg` | Kurumaebi (Japanese tiger prawn) Nigiri.jpg | Zheng Zhou | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Commons file page](https://commons.wikimedia.org/wiki/File:Kurumaebi_(Japanese_tiger_prawn)_Nigiri.jpg) | Cropped and resized to 560x420, saved as WebP and JPEG |
+| `assets/photos/card-tamago-nigiri.webp` and `.jpg` | Nigiri Sushi (26505096851).jpg | Tim Reckmann from Hamm, Deutschland | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [Commons file page](https://commons.wikimedia.org/wiki/File:Nigiri_Sushi_(26505096851).jpg) | Cropped and resized to 352x264, saved as WebP and JPEG |
+| `assets/photos/card-salmon-nigiri.webp` and `.jpg` | Nigiri Sushi (26478725732).jpg | Tim Reckmann from Hamm, Deutschland | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [Commons file page](https://commons.wikimedia.org/wiki/File:Nigiri_Sushi_(26478725732).jpg) | Cropped and resized to 512x384, saved as WebP and JPEG |
+| `assets/photos/card-tonkotsu-ramen.webp` and `.jpg` | Tonkotsu Ramen - Goemon Ramen Bar 2023-06-06.jpg | Andy Li | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | [Commons file page](https://commons.wikimedia.org/wiki/File:Tonkotsu_Ramen_-_Goemon_Ramen_Bar_2023-06-06.jpg) | Cropped and resized to 352x264, saved as WebP and JPEG |
+| `assets/photos/chip-sushi.webp` and `.jpg` | Nigiri Sushi (26478725732).jpg | Tim Reckmann from Hamm, Deutschland | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [Commons file page](https://commons.wikimedia.org/wiki/File:Nigiri_Sushi_(26478725732).jpg) | Cropped and resized to 128x128, saved as WebP and JPEG |
+| `assets/photos/chip-ramen.webp` and `.jpg` | Tonkotsu Ramen - Goemon Ramen Bar 2023-06-06.jpg | Andy Li | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | [Commons file page](https://commons.wikimedia.org/wiki/File:Tonkotsu_Ramen_-_Goemon_Ramen_Bar_2023-06-06.jpg) | Cropped and resized to 128x128, saved as WebP and JPEG |
+| `assets/photos/chip-udon.webp` and `.jpg` | Shabu shabu udon in Tokyo.jpg | Syced | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | [Commons file page](https://commons.wikimedia.org/wiki/File:Shabu_shabu_udon_in_Tokyo.jpg) | Cropped and resized to 128x128, saved as WebP and JPEG |
+| `assets/photos/chip-dango.webp` and `.jpg` | Mitarashi dango 003.jpg | Ocdp | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | [Commons file page](https://commons.wikimedia.org/wiki/File:Mitarashi_dango_003.jpg) | Cropped and resized to 128x128, saved as WebP and JPEG |
+| `assets/photos/trending-tekkamaki.webp` and `.jpg` | Kaiten-zushi 005.jpg | Ocdp | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | [Commons file page](https://commons.wikimedia.org/wiki/File:Kaiten-zushi_005.jpg) | Cropped and resized to 640x640, saved as WebP and JPEG |
+| `assets/photos/trending-sencha.webp` and `.jpg` | 2018 Uji lightly steamed sencha - first infusion.jpg | Difference engine | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Commons file page](https://commons.wikimedia.org/wiki/File:2018_Uji_lightly_steamed_sencha_-_first_infusion.jpg) | Cropped and resized to 640x640, saved as WebP and JPEG |
+| `assets/photos/gallery-sushi-board.webp` and `.jpg` | Sushi (26478755502).jpg | Tim Reckmann from Hamm, Deutschland | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [Commons file page](https://commons.wikimedia.org/wiki/File:Sushi_(26478755502).jpg) | Cropped and resized to 900x600, saved as WebP and JPEG |
+| `assets/photos/gallery-dragon-roll.webp` and `.jpg` | Double dragon roll (3432813605).jpg | Geoff Peters from Vancouver, BC, Canada | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [Commons file page](https://commons.wikimedia.org/wiki/File:Double_dragon_roll_(3432813605).jpg) | Cropped and resized to 900x600, saved as WebP and JPEG |
+| `assets/photos/gallery-avocado-roll.webp` and `.jpg` | Golden Maki Vegetarian Dragon sushi roll.jpg | Loozrboy | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | [Commons file page](https://commons.wikimedia.org/wiki/File:Golden_Maki_Vegetarian_Dragon_sushi_roll.jpg) | Cropped and resized to 900x675, saved as WebP and JPEG |
+| `assets/photos/gallery-sashimi-platter.webp` and `.jpg` | Deluxe sashimi platter 01.jpg | T.Tseng | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [Commons file page](https://commons.wikimedia.org/wiki/File:Deluxe_sashimi_platter_01.jpg) | Cropped and resized to 675x900, saved as WebP and JPEG |
+| `assets/photos/gallery-shoyu-ramen.webp` and `.jpg` | Shoyu ramen - Goemon Ramen Bar 2024-01-26.jpg | Andy Li | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | [Commons file page](https://commons.wikimedia.org/wiki/File:Shoyu_ramen_-_Goemon_Ramen_Bar_2024-01-26.jpg) | Cropped and resized to 900x900, saved as WebP and JPEG |
+| `assets/photos/gallery-udon.webp` and `.jpg` | Shabu shabu udon in Tokyo.jpg | Syced | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | [Commons file page](https://commons.wikimedia.org/wiki/File:Shabu_shabu_udon_in_Tokyo.jpg) | Cropped and resized to 675x900, saved as WebP and JPEG |
+| `assets/photos/gallery-mitarashi-dango.webp` and `.jpg` | Mitarashi dango 001.jpg | Ocdp | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | [Commons file page](https://commons.wikimedia.org/wiki/File:Mitarashi_dango_001.jpg) | Cropped and resized to 900x600, saved as WebP and JPEG |
+| `assets/photos/gallery-matcha.webp` and `.jpg` | Japanese cup of matcha during the tea ceremony.jpg | WorldContributor | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Commons file page](https://commons.wikimedia.org/wiki/File:Japanese_cup_of_matcha_during_the_tea_ceremony.jpg) | Cropped and resized to 675x900, saved as WebP and JPEG |
+| `assets/photos/gallery-sake-set.webp` and `.jpg` | Tokkuri sake and takowasa.JPG | User:Kentin | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | [Commons file page](https://commons.wikimedia.org/wiki/File:Tokkuri_sake_and_takowasa.JPG) | Cropped and resized to 900x675, saved as WebP and JPEG |
+| `assets/photos/gallery-tempura.webp` and `.jpg` | Tempura 001.jpg | Ocdp | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | [Commons file page](https://commons.wikimedia.org/wiki/File:Tempura_001.jpg) | Cropped and resized to 900x600, saved as WebP and JPEG |
+| `assets/photos/gallery-gyoza.webp` and `.jpg` | Gyoza no Antei - 3.jpg | Enming Yan / 闫恩铭 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Commons file page](https://commons.wikimedia.org/wiki/File:Gyoza_no_Antei_-_3.jpg) | Cropped and resized to 900x900, saved as WebP and JPEG |
+| `assets/photos/gallery-edamame.webp` and `.jpg` | Edamame - Massachusetts.jpg | Daderot | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | [Commons file page](https://commons.wikimedia.org/wiki/File:Edamame_-_Massachusetts.jpg) | Cropped and resized to 900x900, saved as WebP and JPEG |
+
+## Design and other images
+
+The page design, the course illustrations that remain (icons, the customer avatar, the kanji backgrounds)
+and the lessons are by [JS Mastery](https://jsmastery.com), from the course "HTML and CSS Guide for Beginners".
+See `README.md`.

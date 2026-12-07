@@ -34,16 +34,12 @@
   background-image: url("../../assets/about_bg2.png");
 }
 
-.about-us__image--salmon img {
-  width: 225px;
-  height: 200px;
-  object-fit: contain;
-}
-
-.about-us__image--shrimp img {
-  width: 240px;
-  height: 160px;
-  object-fit: contain;
+.about-us__photo {
+  width: 280px;
+  height: 210px;
+  object-fit: cover;
+  border-radius: var(--photo-radius);
+  box-shadow: var(--photo-shadow);
 }
 
 .about-us__button {
@@ -122,9 +118,13 @@
     padding: 32px 20px;
   }
 
-  .about-us__image--salmon img,
-  .about-us__image--shrimp img {
-    width: 50%;
-    height: 160px;
+  .about-us__image picture {
+    width: 70%;
+  }
+
+  .about-us__photo {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
   }
 }

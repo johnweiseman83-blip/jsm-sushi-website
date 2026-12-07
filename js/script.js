@@ -1,13 +1,22 @@
 import AOS from 'aos';
 import 'aos/dist/aos.css';
+import { initGallery } from './gallery.js';
 
 // Scroll animations (lesson 01-07). Started once; switched off for visitors who ask for less motion,
-// in which case AOS leaves every element fully visible.
-AOS.init({
-  duration: 1000,
-  offset: 100,
-  disable: () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-});
+// in which case AOS leaves every element fully visible. The hidden starting state only applies once
+// <html> has .aos-ready (css/style.css), so if AOS cannot start, every section stays visible.
+try {
+  AOS.init({
+    duration: 1000,
+    offset: 100,
+    disable: () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  });
+  document.documentElement.classList.add('aos-ready');
+} catch (error) {
+  console.warn('Scroll animations unavailable, showing everything without them.', error);
+}
+
+initGallery();
 
 // Desktop 3D layer (R03). Starts only on wide screens with WebGL and no reduced motion request,
 // loads `three` through a dynamic import after the page has loaded (its own chunk, never in this file),
@@ -16,6 +25,7 @@ const desktop3D = window.matchMedia('(min-width: 1024px)');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 let stop3D = null;
 let loading3D = false;
+let failed3D = false; // once the 3D fails (frame error, lost WebGL context) it stays off for this visit
 
 function hasWebGL() {
   try {
@@ -29,7 +39,21 @@ function hasWebGL() {
 }
 
 function want3D() {
-  return desktop3D.matches && !reducedMotion.matches && hasWebGL();
+  return !failed3D && desktop3D.matches && !reducedMotion.matches && hasWebGL();
+}
+
+// Full stop: removes both canvases and the hero--3d class, so the hero photo comes back.
+function end3D() {
+  const stop = stop3D;
+  stop3D = null;
+  stop?.();
+}
+
+// Called by the 3D layer when a frame throws or the WebGL context is lost, at any time after start.
+function fail3D(error) {
+  console.warn('3D layer stopped, showing the 2D page.', error);
+  failed3D = true;
+  end3D();
 }
 
 async function update3D() {
@@ -38,15 +62,14 @@ async function update3D() {
     loading3D = true;
     try {
       const { start3D } = await import('./three/index.js');
-      if (want3D() && !stop3D) stop3D = start3D();
+      if (want3D() && !stop3D) stop3D = start3D({ onFail: fail3D });
     } catch (error) {
       console.warn('3D layer unavailable, keeping the 2D page.', error);
     } finally {
       loading3D = false;
     }
-  } else if (stop3D) {
-    stop3D();
-    stop3D = null;
+  } else {
+    end3D();
   }
 }
 

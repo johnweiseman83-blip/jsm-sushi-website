@@ -6,7 +6,7 @@
 
 **Owner decisions (2026-12-07):** public repo `jsm-sushi-website`; follow the course closely with its student assets, credited; host free on GitHub Pages; no new agent (Claude Code in the VS Code tab builds, Claude on the PC audits).
 
-**Sections, in order:** header with navigation, hero, about us, popular foods, trending, subscribe (newsletter), footer. AOS scroll animations; works at phone width.
+**Sections, in order:** header with navigation, hero, about us, popular foods, trending, gallery (milestone 2c), subscribe (newsletter), footer. Food pictures are real Wikimedia Commons photos (owner approved 22, 2026-12-07), credited in `CREDITS.md`. AOS scroll animations; works at phone width.
 
 **3D layer (R03, owner 2026-12-07, AC-12):** on desktop a vanilla Three.js layer adds a turning 3D nigiri in the hero and a few floating rice grains and leaves; phones, reduced motion and no WebGL get the flat course design with nothing missing.
 

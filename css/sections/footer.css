@@ -39,6 +39,16 @@
   color: var(--primary-color);
 }
 
+.footer__credits {
+  font-size: 14px;
+  color: var(--black-500);
+  text-decoration: underline;
+}
+
+.footer__credits:hover {
+  color: var(--primary-color);
+}
+
 .footer__social {
   display: flex;
   gap: 32px;
