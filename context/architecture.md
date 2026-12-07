@@ -6,7 +6,7 @@ A static site. No backend, no database, no forms that send data.
 |---|---|
 | `index.html` | the whole page, one semantic element per section |
 | `css/style.css` | design tokens (CSS variables), base reset, shared helpers, section imports |
-| `css/sections/*.css` | one stylesheet per section (`header.css` so far) |
+| `css/sections/*.css` | one stylesheet per section (header, hero, about, popular, trending, gallery, subscribe, footer) |
 | `js/script.js` | AOS setup (one `AOS.init` in a try, then `.aos-ready`), the gallery start (`js/gallery.js`), the 3D gate, the subscribe form and the mobile menu toggle |
 | `js/three/` | the desktop 3D layer: `index.js` (starts and stops both layers), `scene.js` (scene, camera, renderer, loop, resize, pause, dispose, lights), `nigiri.js`, `chopsticks.js`, `ambience.js`, `palette.js` (3D colors and materials), `layout.js` (hero framing) |
 | `assets/` | course images and icons; Vite fingerprints the ones the page uses (small SVGs get inlined) |

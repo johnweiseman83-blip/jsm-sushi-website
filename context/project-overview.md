@@ -12,4 +12,4 @@
 
 **Not in scope:** any backend or data collection. The subscribe box never sends an email address anywhere.
 
-**Live address (after the first merge):** `https://johnweiseman83-blip.github.io/jsm-sushi-website/`
+**Live address:** https://johnweiseman83-blip.github.io/jsm-sushi-website/ (live since PRs 1 to 3 merged; project done 2026-12-07)
