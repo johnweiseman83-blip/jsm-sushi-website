@@ -1,0 +1,184 @@
+/* Gallery block (BEM): a masonry grid of food photos (CSS columns), each opening the lightbox dialog. */
+
+.gallery {
+  padding: 96px 64px;
+  background-color: var(--color-white);
+}
+
+.gallery__header {
+  margin-bottom: 48px;
+  text-align: center;
+}
+
+/* Masonry with CSS columns: photos keep their own shape and flow top to bottom, column by column. */
+.gallery__grid {
+  columns: 4;
+  column-gap: 8px;
+  list-style: none;
+}
+
+.gallery__item {
+  margin-bottom: 8px;
+  break-inside: avoid;
+}
+
+.gallery__button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  border-radius: var(--photo-radius);
+  background: none;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+
+.gallery__photo {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.gallery__button:hover .gallery__photo {
+  transform: scale(1.04);
+}
+
+/* Lightbox: native <dialog> shown with showModal(), fades in softly. */
+.lightbox {
+  width: min(92vw, 1000px);
+  max-width: none;
+  max-height: 92vh;
+  margin: auto;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--color-white);
+  overflow: visible;
+}
+
+.lightbox[open] {
+  animation: lightbox-in 0.25s ease-out;
+}
+
+.lightbox::backdrop {
+  background-color: var(--lightbox-backdrop);
+}
+
+@keyframes lightbox-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+
+.lightbox__figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.lightbox__image {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 78vh;
+  border-radius: var(--photo-radius);
+  box-shadow: var(--photo-shadow);
+}
+
+.lightbox__caption {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.lightbox__close,
+.lightbox__nav {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border: none;
+  border-radius: 50%;
+  background-color: var(--secondary-color);
+  color: var(--color-white);
+  font-size: 32px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.lightbox__close:hover,
+.lightbox__nav:hover {
+  background-color: var(--primary-color);
+}
+
+.lightbox__close {
+  top: -12px;
+  right: -12px;
+  z-index: 1;
+}
+
+.lightbox__nav {
+  top: calc(50% - 44px);
+}
+
+.lightbox__nav--prev {
+  left: -24px;
+}
+
+.lightbox__nav--next {
+  right: -24px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lightbox[open] {
+    animation: none;
+  }
+
+  .gallery__photo {
+    transition: none;
+  }
+}
+
+@media screen and (max-width: 1024px) {
+  .gallery__grid {
+    columns: 3;
+  }
+}
+
+@media screen and (max-width: 750px) {
+  .gallery {
+    padding: 64px 20px;
+  }
+
+  .gallery__grid {
+    columns: 2;
+  }
+
+  /* Phone: arrows sit below the photo so they never cover it. */
+  .lightbox__image {
+    max-height: 62vh;
+  }
+
+  .lightbox__nav {
+    top: auto;
+    bottom: -64px;
+  }
+
+  .lightbox__nav--prev {
+    left: calc(50% - 56px);
+  }
+
+  .lightbox__nav--next {
+    right: calc(50% - 56px);
+  }
+
+  .lightbox__close {
+    top: -56px;
+    right: 0;
+  }
+}

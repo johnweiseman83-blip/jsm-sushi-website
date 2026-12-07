@@ -26,6 +26,7 @@
           <li><a class="header__link" href="#food">Food</a></li>
           <li><a class="header__link" href="#services">Services</a></li>
           <li><a class="header__link" href="#about-us">About Us</a></li>
+          <li><a class="header__link" href="#gallery">Gallery</a></li>
           <li class="header__search">
             <img src="./assets/search.svg" alt="Search" width="24" height="24" />
           </li>
@@ -46,13 +47,16 @@
     <main>
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero__image">
-          <img
-            data-aos="fade-up"
-            src="./assets/sushi-1.png"
-            alt="Chopsticks lifting a piece of tuna nigiri"
-            width="912"
-            height="928"
-          />
+          <picture class="hero__photo" data-aos="fade-up">
+            <source srcset="./assets/photos/hero-nigiri.webp" type="image/webp" />
+            <img
+              src="./assets/photos/hero-nigiri.jpg"
+              alt="Three nigiri on dark slate, prawn, a white piece tied with nori and salmon, with a pair of wooden chopsticks below"
+              width="1200"
+              height="1000"
+              fetchpriority="high"
+            />
+          </picture>
           <p class="hero__kanji" lang="ja" data-aos="fade-up">日<br />本<br />食</p>
         </div>
 
@@ -91,7 +95,10 @@
       <section class="about-us" id="about-us" aria-labelledby="about-title">
         <div class="about-us__images">
           <div class="about-us__image about-us__image--salmon">
-            <img data-aos="fade-right" src="./assets/sushi-3.png" alt="A thick slice of fresh salmon" width="225" height="200" />
+            <picture data-aos="fade-right">
+              <source srcset="./assets/photos/about-salmon-sashimi.webp" type="image/webp" />
+              <img class="about-us__photo" src="./assets/photos/about-salmon-sashimi.jpg" alt="Fanned slices of salmon sashimi with radish, shiso leaf and wasabi" width="280" height="210" loading="lazy" />
+            </picture>
           </div>
 
           <a class="about-us__button" href="#menu">
@@ -100,7 +107,10 @@
           </a>
 
           <div class="about-us__image about-us__image--shrimp">
-            <img data-aos="fade-right" src="./assets/sushi-2.png" alt="A piece of shrimp nigiri" width="240" height="160" />
+            <picture data-aos="fade-right">
+              <source srcset="./assets/photos/about-ebi-nigiri.webp" type="image/webp" />
+              <img class="about-us__photo" src="./assets/photos/about-ebi-nigiri.jpg" alt="A single tiger prawn nigiri on a black lacquer tray at a sushi counter" width="280" height="210" loading="lazy" />
+            </picture>
           </div>
         </div>
 
@@ -120,26 +130,29 @@
         <ul class="popular-foods__categories sushi__hide-scrollbar" aria-label="Food categories" data-aos="fade-up">
           <li class="popular-foods__category popular-foods__category--current">All</li>
           <li class="popular-foods__category">
-            <img src="./assets/sushi-9.png" alt="Sushi" width="36" height="36" aria-hidden="true" />
+            <picture><source srcset="./assets/photos/chip-sushi.webp" type="image/webp" /><img src="./assets/photos/chip-sushi.jpg" alt="Salmon nigiri" width="36" height="36" loading="lazy" aria-hidden="true" /></picture>
             Sushi
           </li>
           <li class="popular-foods__category">
-            <img src="./assets/sushi-8.png" alt="Ramen" width="36" height="36" aria-hidden="true" />
+            <picture><source srcset="./assets/photos/chip-ramen.webp" type="image/webp" /><img src="./assets/photos/chip-ramen.jpg" alt="Bowl of ramen" width="36" height="36" loading="lazy" aria-hidden="true" /></picture>
             Ramen
           </li>
           <li class="popular-foods__category">
-            <img src="./assets/sushi-7.png" alt="Udon" width="36" height="36" aria-hidden="true" />
+            <picture><source srcset="./assets/photos/chip-udon.webp" type="image/webp" /><img src="./assets/photos/chip-udon.jpg" alt="Bowl of udon" width="36" height="36" loading="lazy" aria-hidden="true" /></picture>
             Udon
           </li>
           <li class="popular-foods__category">
-            <img src="./assets/sushi-6.png" alt="Dango" width="36" height="36" aria-hidden="true" />
+            <picture><source srcset="./assets/photos/chip-dango.webp" type="image/webp" /><img src="./assets/photos/chip-dango.jpg" alt="Dango skewers" width="36" height="36" loading="lazy" aria-hidden="true" /></picture>
             Dango
           </li>
         </ul>
 
         <div class="popular-foods__catalogue" data-aos="fade-up">
           <article class="popular-foods__card">
-            <img class="popular-foods__card-image" src="./assets/sushi-12.png" alt="Tamago nigiri wrapped in seaweed" width="110" height="84" />
+            <picture>
+              <source srcset="./assets/photos/card-tamago-nigiri.webp" type="image/webp" />
+              <img class="popular-foods__card-image" src="./assets/photos/card-tamago-nigiri.jpg" alt="Tamago nigiri, sweet rolled omelette tied to rice with a band of nori, on white" width="176" height="132" loading="lazy" />
+            </picture>
             <h3 class="popular-foods__card-title">Chezu Sushi</h3>
             <div class="popular-foods__card-details flex-between">
               <p class="popular-foods__card-rating">
@@ -151,7 +164,10 @@
           </article>
 
           <article class="popular-foods__card popular-foods__card--featured">
-            <img class="popular-foods__card-image" src="./assets/sushi-11.png" alt="Tuna nigiri" width="214" height="160" />
+            <picture>
+              <source srcset="./assets/photos/card-salmon-nigiri.webp" type="image/webp" />
+              <img class="popular-foods__card-image" src="./assets/photos/card-salmon-nigiri.jpg" alt="A single salmon nigiri on dark slate" width="256" height="192" loading="lazy" />
+            </picture>
             <h3 class="popular-foods__card-title">Original Sushi</h3>
             <div class="popular-foods__card-details flex-between">
               <p class="popular-foods__card-rating">
@@ -163,7 +179,10 @@
           </article>
 
           <article class="popular-foods__card">
-            <img class="popular-foods__card-image" src="./assets/sushi-10.png" alt="A bowl of ramen noodles" width="110" height="84" />
+            <picture>
+              <source srcset="./assets/photos/card-tonkotsu-ramen.webp" type="image/webp" />
+              <img class="popular-foods__card-image" src="./assets/photos/card-tonkotsu-ramen.jpg" alt="Tonkotsu ramen with chashu pork, a soft egg, greens and red pickled ginger" width="176" height="132" loading="lazy" />
+            </picture>
             <h3 class="popular-foods__card-title">Ramen Legendo</h3>
             <div class="popular-foods__card-details flex-between">
               <p class="popular-foods__card-rating">
@@ -199,7 +218,10 @@
           </div>
 
           <div class="trending__image">
-            <img class="trending__food" src="./assets/sushi-5.png" alt="A maki roll with tuna in the centre" width="254" height="260" data-aos="fade-left" />
+            <picture data-aos="fade-left">
+              <source srcset="./assets/photos/trending-tekkamaki.webp" type="image/webp" />
+              <img class="trending__food" src="./assets/photos/trending-tekkamaki.jpg" alt="Six pieces of tekkamaki, tuna rolled in rice and nori, on a red plate" width="300" height="300" loading="lazy" />
+            </picture>
             <img class="trending__arrow trending__arrow--left" src="./assets/arrow-vertical.svg" alt="Arrow" aria-hidden="true" />
             <img class="trending__arrow trending__arrow--bottom" src="./assets/arrow-horizontal.svg" alt="Arrow" aria-hidden="true" />
           </div>
@@ -211,7 +233,10 @@
 
         <div class="trending__row trending__row--drinks">
           <div class="trending__image">
-            <img class="trending__food" src="./assets/sushi-4.png" alt="A cup of green tea" width="254" height="260" data-aos="fade-right" />
+            <picture data-aos="fade-right">
+              <source srcset="./assets/photos/trending-sencha.webp" type="image/webp" />
+              <img class="trending__food" src="./assets/photos/trending-sencha.jpg" alt="Pale green sencha tea in a white cup on dark wood, seen from above" width="300" height="300" loading="lazy" />
+            </picture>
             <img class="trending__arrow trending__arrow--top" src="./assets/arrow-horizontal.svg" alt="Arrow" aria-hidden="true" />
             <img class="trending__arrow trending__arrow--right" src="./assets/arrow-vertical.svg" alt="Arrow" aria-hidden="true" />
           </div>
@@ -231,6 +256,40 @@
             </ul>
           </div>
         </div>
+      </section>
+
+      <section class="gallery" id="gallery" aria-labelledby="gallery-title">
+        <div class="gallery__header" data-aos="fade-up">
+          <p class="sushi__subtitle">Gallery / <span lang="ja">写真</span></p>
+          <h2 class="sushi__title" id="gallery-title">A closer look at our food</h2>
+        </div>
+
+        <!-- Each photo is a button that opens it large in the lightbox below (js/gallery.js). -->
+        <ul class="gallery__grid" data-aos="fade-up">
+          <li class="gallery__item"><button class="gallery__button" type="button" aria-haspopup="dialog" data-caption="Sushi board"><picture><source srcset="./assets/photos/gallery-sushi-board.webp" type="image/webp" /><img class="gallery__photo" src="./assets/photos/gallery-sushi-board.jpg" alt="A large board of maki, nigiri and gunkan with tobiko, a dish of soy sauce in front" width="900" height="600" loading="lazy" /></picture></button></li>
+          <li class="gallery__item"><button class="gallery__button" type="button" aria-haspopup="dialog" data-caption="Sashimi platter"><picture><source srcset="./assets/photos/gallery-sashimi-platter.webp" type="image/webp" /><img class="gallery__photo" src="./assets/photos/gallery-sashimi-platter.jpg" alt="A sashimi platter of salmon, tuna and white fish on shredded radish with lime" width="675" height="900" loading="lazy" /></picture></button></li>
+          <li class="gallery__item"><button class="gallery__button" type="button" aria-haspopup="dialog" data-caption="Dragon roll"><picture><source srcset="./assets/photos/gallery-dragon-roll.webp" type="image/webp" /><img class="gallery__photo" src="./assets/photos/gallery-dragon-roll.jpg" alt="A dragon roll topped with eel, avocado, orange tobiko and a lemon slice" width="900" height="600" loading="lazy" /></picture></button></li>
+          <li class="gallery__item"><button class="gallery__button" type="button" aria-haspopup="dialog" data-caption="Shoyu ramen"><picture><source srcset="./assets/photos/gallery-shoyu-ramen.webp" type="image/webp" /><img class="gallery__photo" src="./assets/photos/gallery-shoyu-ramen.jpg" alt="Shoyu ramen from above with chashu, a halved soft egg, spring onion and seaweed" width="900" height="900" loading="lazy" /></picture></button></li>
+          <li class="gallery__item"><button class="gallery__button" type="button" aria-haspopup="dialog" data-caption="Avocado roll"><picture><source srcset="./assets/photos/gallery-avocado-roll.webp" type="image/webp" /><img class="gallery__photo" src="./assets/photos/gallery-avocado-roll.jpg" alt="A ring of avocado wrapped rolls on a black and red lacquer tray" width="900" height="675" loading="lazy" /></picture></button></li>
+          <li class="gallery__item"><button class="gallery__button" type="button" aria-haspopup="dialog" data-caption="Udon"><picture><source srcset="./assets/photos/gallery-udon.webp" type="image/webp" /><img class="gallery__photo" src="./assets/photos/gallery-udon.jpg" alt="Udon noodles with thin sliced pork, grated radish and a lemon wedge in a dark bowl" width="675" height="900" loading="lazy" /></picture></button></li>
+          <li class="gallery__item"><button class="gallery__button" type="button" aria-haspopup="dialog" data-caption="Mitarashi dango"><picture><source srcset="./assets/photos/gallery-mitarashi-dango.webp" type="image/webp" /><img class="gallery__photo" src="./assets/photos/gallery-mitarashi-dango.jpg" alt="Three skewers of grilled mitarashi dango glazed with sweet soy, on a flower pattern plate" width="900" height="600" loading="lazy" /></picture></button></li>
+          <li class="gallery__item"><button class="gallery__button" type="button" aria-haspopup="dialog" data-caption="Matcha"><picture><source srcset="./assets/photos/gallery-matcha.webp" type="image/webp" /><img class="gallery__photo" src="./assets/photos/gallery-matcha.jpg" alt="Frothy green matcha in a pale ceramic bowl on a tatami mat" width="675" height="900" loading="lazy" /></picture></button></li>
+          <li class="gallery__item"><button class="gallery__button" type="button" aria-haspopup="dialog" data-caption="Gyoza"><picture><source srcset="./assets/photos/gallery-gyoza.webp" type="image/webp" /><img class="gallery__photo" src="./assets/photos/gallery-gyoza.jpg" alt="A round plate of pan fried gyoza seen from above" width="900" height="900" loading="lazy" /></picture></button></li>
+          <li class="gallery__item"><button class="gallery__button" type="button" aria-haspopup="dialog" data-caption="Tempura"><picture><source srcset="./assets/photos/gallery-tempura.webp" type="image/webp" /><img class="gallery__photo" src="./assets/photos/gallery-tempura.jpg" alt="A tempura set with battered prawns and shiso, dipping sauce, pickles and miso soup" width="900" height="600" loading="lazy" /></picture></button></li>
+          <li class="gallery__item"><button class="gallery__button" type="button" aria-haspopup="dialog" data-caption="Sake set"><picture><source srcset="./assets/photos/gallery-sake-set.webp" type="image/webp" /><img class="gallery__photo" src="./assets/photos/gallery-sake-set.jpg" alt="A sake flask and cup beside a small dish of takowasa on a bamboo mat with chopsticks" width="900" height="675" loading="lazy" /></picture></button></li>
+          <li class="gallery__item"><button class="gallery__button" type="button" aria-haspopup="dialog" data-caption="Edamame"><picture><source srcset="./assets/photos/gallery-edamame.webp" type="image/webp" /><img class="gallery__photo" src="./assets/photos/gallery-edamame.jpg" alt="Green edamame pods on a deep blue plate seen from above" width="900" height="900" loading="lazy" /></picture></button></li>
+        </ul>
+
+        <!-- Lightbox: a native modal dialog. Escape closes it, arrow keys and buttons move through the photos. -->
+        <dialog class="lightbox" aria-label="Photo viewer">
+          <button class="lightbox__close" type="button" aria-label="Close photo viewer">&times;</button>
+          <figure class="lightbox__figure">
+            <img class="lightbox__image" src="./assets/photos/gallery-sushi-board.jpg" alt="A large board of maki, nigiri and gunkan with tobiko, a dish of soy sauce in front" width="900" height="600" loading="lazy" />
+            <figcaption class="lightbox__caption" aria-live="polite">Sushi board</figcaption>
+          </figure>
+          <button class="lightbox__nav lightbox__nav--prev" type="button" aria-label="Previous photo">&#8249;</button>
+          <button class="lightbox__nav lightbox__nav--next" type="button" aria-label="Next photo">&#8250;</button>
+        </dialog>
       </section>
 
       <section class="subscribe" id="services" aria-labelledby="subscribe-title">
@@ -267,8 +326,11 @@
           <li><a class="footer__link" href="#food">Food</a></li>
           <li><a class="footer__link" href="#services">Services</a></li>
           <li><a class="footer__link" href="#about-us">About Us</a></li>
+          <li><a class="footer__link" href="#gallery">Gallery</a></li>
         </ul>
       </nav>
+
+      <a class="footer__credits" href="https://github.com/johnweiseman83-blip/jsm-sushi-website/blob/main/CREDITS.md">Photo credits</a>
 
       <ul class="footer__social" aria-label="Social media">
         <li class="footer__social-icon"><img src="./assets/facebook.svg" alt="Facebook" width="19" height="19" /></li>

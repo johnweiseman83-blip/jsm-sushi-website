@@ -4,6 +4,7 @@
 @import "./sections/about.css";
 @import "./sections/popular.css";
 @import "./sections/trending.css";
+@import "./sections/gallery.css";
 @import "./sections/subscribe.css";
 @import "./sections/footer.css";
 
@@ -27,6 +28,18 @@
   --glass-fill: rgba(255, 255, 255, 0.05);
   --glass-line: rgba(255, 255, 255, 0.2);
   --glass-strong: rgba(255, 255, 255, 0.8);
+
+  /* Photos: rounded corners and a soft shadow, the food fills the frame (object-fit: cover). */
+  --photo-radius: 20px;
+  --photo-shadow: 0 12px 32px rgba(18, 18, 18, 0.18);
+  --lightbox-backdrop: rgba(18, 18, 18, 0.85);
+}
+
+/* AOS hides [data-aos] elements until they animate in. Its stylesheet loads even when the script
+   cannot run, so content stays visible until js/script.js adds .aos-ready after AOS.init succeeds. */
+html:not(.aos-ready) [data-aos] {
+  opacity: 1 !important;
+  transform: none !important;
 }
 
 *,

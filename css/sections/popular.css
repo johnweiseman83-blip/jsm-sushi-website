@@ -48,7 +48,8 @@
 .popular-foods__category img {
   width: 36px;
   height: 36px;
-  object-fit: contain;
+  border-radius: 50%;
+  object-fit: cover;
 }
 
 .popular-foods__category--current {
@@ -78,9 +79,11 @@
 }
 
 .popular-foods__card-image {
-  width: 110px;
-  height: 84px;
-  object-fit: contain;
+  width: 176px;
+  height: 132px;
+  object-fit: cover;
+  border-radius: var(--photo-radius);
+  box-shadow: var(--photo-shadow);
 }
 
 .popular-foods__card-title {
@@ -122,8 +125,8 @@
 }
 
 .popular-foods__card--featured .popular-foods__card-image {
-  width: 214px;
-  height: 160px;
+  width: 256px;
+  height: 192px;
 }
 
 .popular-foods__card--featured .popular-foods__card-title {

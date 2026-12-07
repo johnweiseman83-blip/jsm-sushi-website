@@ -11,18 +11,29 @@
   position: relative;
   display: flex;
   flex-direction: column;
+  padding: 32px;
   background-color: var(--primary-color);
 }
 
-.hero__image img {
-  width: 120%;
-  max-width: none;
+/* The hero photo fills the red column with rounded corners. */
+.hero__photo {
+  flex: 1;
+  display: block;
+  min-height: 0;
+}
+
+.hero__photo img {
+  width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
+  border-radius: var(--photo-radius);
+  box-shadow: var(--photo-shadow);
+  transition: opacity 0.4s ease;
 }
 
 /* Desktop 3D layer: a canvas over the picture area, made by js/three/index.js.
-   The picture keeps its space (it sizes the column) and is hidden only after the first 3D frame. */
+   The picture keeps its space and is faded out only after the first 3D frame is drawn.
+   Opacity (not visibility) keeps its alt text available to screen readers. */
 .hero__canvas {
   position: absolute;
   inset: 0;
@@ -31,8 +42,8 @@
   pointer-events: none;
 }
 
-.hero--3d .hero__image img {
-  visibility: hidden;
+.hero--3d .hero__photo img {
+  opacity: 0;
 }
 
 .hero__kanji {
@@ -167,13 +178,17 @@
     min-height: 0;
   }
 
-  .hero__image img {
-    width: 100%;
-    max-width: 100%;
+  .hero__photo img {
+    height: auto;
+    aspect-ratio: 6 / 5;
   }
 }
 
 @media screen and (max-width: 750px) {
+  .hero__image {
+    padding: 20px;
+  }
+
   .hero__info {
     padding: 40px 20px;
   }
