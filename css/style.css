@@ -1,6 +1,6 @@
 /* Section stylesheets. Each import is switched on when its lesson is built. */
 @import "./sections/header.css";
-/* @import "./sections/hero.css"; */
+@import "./sections/hero.css";
 /* @import "./sections/about.css"; */
 /* @import "./sections/popular.css"; */
 /* @import "./sections/trending.css"; */
@@ -23,6 +23,7 @@
 
   --color-white: #ffffff;
   --color-cream: #fff0de;
+  --line-soft: rgba(2, 2, 2, 0.1);
 }
 
 *,

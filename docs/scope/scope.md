@@ -13,7 +13,7 @@ _These are recommendations to keep your build orderly, not requirements. Spec 00
 |---|---------|-------|--------|
 | 1 | Project setup (01-02) | Milestone 1 | in-progress |
 | 2 | Header and navbar (01-03) | Milestone 1 | in-progress |
-| 3 | Hero section (01-04) | Milestone 2 | planned |
+| 3 | Hero section (01-04) | Milestone 2 | in-progress |
 | 4 | About us section (01-05) | Milestone 2 | planned |
 | 5 | Popular foods section (01-06) | Milestone 2 | planned |
 | 6 | Animations (01-07) | Milestone 2 | planned |
@@ -39,10 +39,12 @@ Spec 0027 · code in `index.html`, `css/sections/header.css`, `js/script.js`
 
 ## Milestone 2: the sections
 
-### 3. Hero section (01-04)
+### 3. Hero section (01-04) · in-progress
 Sushi image, Japanese characters, headline, copy, two actions and a customer testimonial.
 **Done when:** the hero sits after the header, wraps cleanly at phone width, and the test lists it second.
-- [ ] Build it: `/develop hero section`
+- [x] Build it: `/develop hero section`
+- [ ] Verify it: `/check verify hero section`
+Spec 0027 · code in `index.html`, `css/sections/hero.css`
 
 ### 4. About us section (01-05)
 Two sushi images, a Learn More button and the mission copy, with the shared text helpers.
