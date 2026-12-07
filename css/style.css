@@ -66,6 +66,17 @@ img {
   box-shadow: 0 0 0 2px var(--color-white);
 }
 
+/* Desktop 3D ambience: one fixed transparent canvas behind all content (made by js/three/index.js).
+   It shows only where a section has no background of its own. */
+.ambience {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+}
+
 /* Shared layout helpers, reused by later sections. */
 .flex-center {
   display: flex;

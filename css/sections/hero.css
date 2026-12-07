@@ -21,6 +21,20 @@
   object-fit: contain;
 }
 
+/* Desktop 3D layer: a canvas over the picture area, made by js/three/index.js.
+   The picture keeps its space (it sizes the column) and is hidden only after the first 3D frame. */
+.hero__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.hero--3d .hero__image img {
+  visibility: hidden;
+}
+
 .hero__kanji {
   position: absolute;
   bottom: 0;
