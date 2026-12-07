@@ -18,7 +18,7 @@ _These are recommendations to keep your build orderly, not requirements. Spec 00
 | 5 | Popular foods section (01-06) | Milestone 2 | in-progress |
 | 6 | Animations (01-07) | Milestone 2 | in-progress |
 | 7 | Trending section (01-08) | Milestone 2 | in-progress |
-| 8 | Newsletter and footer (01-09) | Milestone 2 | planned |
+| 8 | Newsletter and footer (01-09) | Milestone 2 | in-progress |
 | 9 | Deployment (01-10) | Milestone 3 | planned |
 
 ## Milestone 1: thin thread
@@ -74,10 +74,12 @@ Paired trending sushi and trending drinks layouts with lists, images, arrows and
 - [ ] Verify it: `/check verify trending section`
 Spec 0027 · code in `index.html`, `css/sections/trending.css`
 
-### 8. Newsletter and footer (01-09)
+### 8. Newsletter and footer (01-09) · in-progress
 Subscribe box (shows a message only, never sends an email anywhere) and the footer with links and social icons, then the phone layout pass.
 **Done when:** all seven sections are present in order, and the page has no sideways scroll at 375 px.
-- [ ] Build it: `/develop newsletter and footer`
+- [x] Build it: `/develop newsletter and footer`
+- [ ] Verify it: `/check verify newsletter and footer` (includes the 375 px and 1280 px browser check)
+Spec 0027 · code in `index.html`, `css/sections/subscribe.css`, `css/sections/footer.css`, `js/script.js`
 
 ## Milestone 3: finish
 

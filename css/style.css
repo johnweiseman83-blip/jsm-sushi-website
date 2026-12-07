@@ -59,9 +59,11 @@ img {
   max-width: 100%;
 }
 
+/* Dark ring with a white inner ring, so focus shows on cream, white and red alike. */
 :focus-visible {
-  outline: 2px solid var(--secondary-color);
+  outline: 3px solid var(--secondary-color);
   outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--color-white);
 }
 
 /* Shared layout helpers, reused by later sections. */
