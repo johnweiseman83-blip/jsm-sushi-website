@@ -1,0 +1,13 @@
+# Project overview
+
+**What:** Sushiman, a one page sushi landing site. It is the owner's first course project and a future portfolio piece.
+
+**Source:** the JS Mastery course "HTML and CSS Guide for Beginners: Creating a Sushi Themed Website" (10 lessons, 01-01 to 01-10). Own words chapters live beside spec 0027 in the briefs folder.
+
+**Owner decisions (2026-12-07):** public repo `jsm-sushi-website`; follow the course closely with its student assets, credited; host free on GitHub Pages; no new agent (Claude Code in the VS Code tab builds, Claude on the PC audits).
+
+**Sections, in order:** header with navigation, hero, about us, popular foods, trending, subscribe (newsletter), footer. AOS scroll animations; works at phone width.
+
+**Not in scope:** any backend or data collection. The subscribe box never sends an email address anywhere.
+
+**Live address (after the first merge):** `https://johnweiseman83-blip.github.io/jsm-sushi-website/`
