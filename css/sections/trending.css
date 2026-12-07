@@ -1,0 +1,175 @@
+/* Trending block (BEM): two rows (sushi, then drinks, mirrored) with a round Discover link between them. */
+
+.trending {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.trending__row {
+  display: flex;
+  min-height: 640px;
+}
+
+.trending__content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 32px 64px;
+}
+
+.trending__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  list-style: none;
+}
+
+.trending__list li {
+  flex: 1;
+  min-width: 210px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.trending__icon {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: var(--primary-color);
+}
+
+.trending__icon img {
+  width: 12px;
+  height: 12px;
+}
+
+.trending__image {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 64px;
+  background-color: var(--color-white);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+
+.trending__row--sushi .trending__image {
+  background-image: url("../../assets/japanese_sushi.png");
+}
+
+.trending__row--drinks .trending__image {
+  background-image: url("../../assets/japanese_drinks.png");
+}
+
+.trending__food {
+  width: 254px;
+  height: 260px;
+  object-fit: contain;
+}
+
+/* Decorative arrows hugging the edges of each image panel. */
+.trending__arrow {
+  position: absolute;
+  z-index: 1;
+}
+
+.trending__arrow--left {
+  top: 12%;
+  left: -2px;
+  height: 76%;
+}
+
+.trending__arrow--right {
+  right: -2px;
+  bottom: 12%;
+  height: 76%;
+}
+
+.trending__arrow--top {
+  top: -10px;
+  left: 12%;
+  width: 76%;
+}
+
+.trending__arrow--bottom {
+  right: 12%;
+  bottom: -6px;
+  width: 76%;
+}
+
+.trending__discover {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  width: 160px;
+  height: 160px;
+  margin: -80px 0 0 -80px;
+}
+
+.trending__discover-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background-color: var(--secondary-color);
+  color: var(--color-white);
+  font-size: 18px;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.trending__discover-link:hover {
+  background-color: var(--black-300);
+}
+
+/* Tablet and phone: each row stacks with the words first; arrows and Discover hide. */
+@media screen and (max-width: 1024px) {
+  .trending__row {
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .trending__row--drinks {
+    flex-direction: column-reverse;
+  }
+
+  .trending__image {
+    background-size: cover;
+  }
+
+  .trending__arrow,
+  .trending__discover {
+    display: none;
+  }
+}
+
+@media screen and (max-width: 550px) {
+  .trending__content {
+    padding: 40px 20px;
+  }
+
+  .trending__list li {
+    min-width: 140px;
+  }
+
+  .trending__food {
+    width: 70%;
+    height: auto;
+  }
+}

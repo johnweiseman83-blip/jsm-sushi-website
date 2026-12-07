@@ -17,7 +17,7 @@ _These are recommendations to keep your build orderly, not requirements. Spec 00
 | 4 | About us section (01-05) | Milestone 2 | in-progress |
 | 5 | Popular foods section (01-06) | Milestone 2 | in-progress |
 | 6 | Animations (01-07) | Milestone 2 | in-progress |
-| 7 | Trending section (01-08) | Milestone 2 | planned |
+| 7 | Trending section (01-08) | Milestone 2 | in-progress |
 | 8 | Newsletter and footer (01-09) | Milestone 2 | planned |
 | 9 | Deployment (01-10) | Milestone 3 | planned |
 
@@ -67,10 +67,12 @@ AOS scroll animations on header, hero, about and popular.
 - [ ] Verify it: `/check verify animations`
 Spec 0027 · code in `js/script.js`, `data-aos` attributes in `index.html`
 
-### 7. Trending section (01-08)
+### 7. Trending section (01-08) · in-progress
 Paired trending sushi and trending drinks layouts with lists, images, arrows and a Discover control.
 **Done when:** both halves render in course order and wrap at phone width.
-- [ ] Build it: `/develop trending section`
+- [x] Build it: `/develop trending section`
+- [ ] Verify it: `/check verify trending section`
+Spec 0027 · code in `index.html`, `css/sections/trending.css`
 
 ### 8. Newsletter and footer (01-09)
 Subscribe box (shows a message only, never sends an email anywhere) and the footer with links and social icons, then the phone layout pass.

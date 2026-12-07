@@ -10,8 +10,8 @@
 | 01-05 | About us | built, `npm test` passes |
 | 01-06 | Popular foods | built, `npm test` passes |
 | 01-07 | AOS animations | built, `npm test` passes (AOS init test added) |
-| 01-08 | Trending | planned |
+| 01-08 | Trending | built, `npm test` passes |
 | 01-09 | Subscribe and footer | planned |
 | 01-10 | Deployment | Pages workflow written; goes live after the first merge |
 
-**Next:** lesson 01-08, trending.
+**Next:** lesson 01-09, subscribe and footer.
