@@ -31,7 +31,7 @@ function startHero(heroImage) {
   stage.scene.add(root);
   stage.camera.lookAt(root.position);
 
-  // The pointer only tilts the scene a little (no OrbitControls: visitors scroll the page).
+  // The pointer only tilts the scene a little (no orbit or drag controls: visitors scroll the page).
   const pointer = { x: 0, y: 0 };
   const onPointerMove = (event) => {
     pointer.x = (event.clientX / window.innerWidth) * 2 - 1;
