@@ -1,0 +1,83 @@
+# Scope: Sushiman (jsm-sushi-website)
+
+A one page sushi landing site built lesson by lesson from the JS Mastery HTML and CSS course, for the owner's portfolio.
+
+**Build approach:** Tracer Bullet (one thin thread through code, preview, test, PR and Pages first, then each lesson thickens it).
+**Workflow:** Alpha (after `/develop`, `/check verify` on the real page). Each PR also gets one fresh model `/check review`, as spec 0027 asks.
+
+_These are recommendations to keep your build orderly, not requirements. Spec 0027 already settles the design for every lesson, so each feature goes straight to `/develop`. You decide when a feature is `done`._
+
+## At a glance
+
+| # | Feature | Phase | Status |
+|---|---------|-------|--------|
+| 1 | Project setup (01-02) | Milestone 1 | in-progress |
+| 2 | Header and navbar (01-03) | Milestone 1 | in-progress |
+| 3 | Hero section (01-04) | Milestone 2 | planned |
+| 4 | About us section (01-05) | Milestone 2 | planned |
+| 5 | Popular foods section (01-06) | Milestone 2 | planned |
+| 6 | Animations (01-07) | Milestone 2 | planned |
+| 7 | Trending section (01-08) | Milestone 2 | planned |
+| 8 | Newsletter and footer (01-09) | Milestone 2 | planned |
+| 9 | Deployment (01-10) | Milestone 3 | planned |
+
+## Milestone 1: thin thread
+
+### 1. Project setup (01-02) · in-progress
+Vite project, course assets, main page and stylesheet with section imports switched off until built, live preview beside the editor.
+**Done when:** `npm run dev` serves on `127.0.0.1:5173`, `npm test` builds and passes, the Pages workflow is in place.
+- [x] Build it: `/develop project setup`
+- [ ] Verify it: `/check verify project setup`
+Spec 0027 · code in `./`
+
+### 2. Header and navbar (01-03) · in-progress
+Logo, section links and search icon on desktop; a menu button that opens the links on phones.
+**Done when:** the header matches the course at 1280 px, and at 375 px the menu opens, closes and never causes sideways scroll.
+- [x] Build it: `/develop header and navbar`
+- [ ] Verify it: `/check verify header and navbar`
+Spec 0027 · code in `index.html`, `css/sections/header.css`, `js/script.js`
+
+## Milestone 2: the sections
+
+### 3. Hero section (01-04)
+Sushi image, Japanese characters, headline, copy, two actions and a customer testimonial.
+**Done when:** the hero sits after the header, wraps cleanly at phone width, and the test lists it second.
+- [ ] Build it: `/develop hero section`
+
+### 4. About us section (01-05)
+Two sushi images, a Learn More button and the mission copy, with the shared text helpers.
+**Done when:** the section follows the hero and stacks at phone width.
+- [ ] Build it: `/develop about us section`
+
+### 5. Popular foods section (01-06)
+Category filters and food cards (image, name, rating, price) with one active card.
+**Done when:** cards render as `article`s, the active card stands out, filters wrap or scroll on phones.
+- [ ] Build it: `/develop popular foods section`
+
+### 6. Animations (01-07)
+AOS scroll animations on header, hero, about and popular.
+**Done when:** AOS starts once and the animations play after a hard reload; the test checks AOS starts once.
+- [ ] Build it: `/develop animations`
+
+### 7. Trending section (01-08)
+Paired trending sushi and trending drinks layouts with lists, images, arrows and a Discover control.
+**Done when:** both halves render in course order and wrap at phone width.
+- [ ] Build it: `/develop trending section`
+
+### 8. Newsletter and footer (01-09)
+Subscribe box (shows a message only, never sends an email anywhere) and the footer with links and social icons, then the phone layout pass.
+**Done when:** all seven sections are present in order, and the page has no sideways scroll at 375 px.
+- [ ] Build it: `/develop newsletter and footer`
+
+## Milestone 3: finish
+
+### 9. Deployment (01-10)
+Production build checked locally, then live on GitHub Pages after the owner merges.
+**Done when:** the live address shows the site with images and animations at both widths, and the README links it.
+- [ ] Build it: `/develop deployment`
+
+## Legend
+
+- **Status** `planned` → `in-progress` → `done`. The next step is the first unticked box.
+- **Phase** follows the three pull requests in spec 0027.
+- Atomic build tasks live in the spec's build plan, not here.
